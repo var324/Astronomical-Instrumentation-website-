@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News | Astronomical Instrumentation</title>
+    <!-- MathJax Configuration for Scientific Equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Three.js for Interactive News Graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .news-sim-box {
+            width: 100%;
+            height: 320px;
+            background: #07090e;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .sim-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+        .sim-action-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .sim-action-btn:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Astro Instrumentation Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="physics.html">Physics</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="news.html" class="active">News</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="instrumentation.html">Instrumentation</a></li>
+                <li><a href="astrosim.html">AstroSim</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        <div class="news-banner">
+            <h1>🔴 LIVE ASTRONOMICAL INSTRUMENTATION NEWS</h1>
+            <p>Latest discoveries • Missions • Instruments • Conferences</p>
+        </div>
+
+        <div class="content-section">
+            <img src="news.png" alt="Astronomical News and Discoveries" class="page-img">
+            <p class="image-credit">Image credit: TopUniversities</p>
+        </div>
+
+        <!-- Interactive 3D Live News / Mission Telemetry Simulation Widget -->
+        <div class="concept-card" style="border: 2px solid #ef4444;">
+            <h3>🛰️ Live Mission Telemetry & Orbit Visualizer</h3>
+            <p>Real-time simulation tracking active flagship hardware deployments, orbital configurations, and telemetry streams.</p>
+            <div id="newsAnimationCanvas" class="news-sim-box">
+                <div class="sim-controls">
+                    <span>Active Telemetry: <strong id="currentTelemetryMission">Nancy Grace Roman (L2 Orbit)</strong></span>
+                    <button class="sim-action-btn" onclick="switchNewsTelemetry()">Switch Mission</button>
+                    <button class="sim-action-btn" onclick="resetNewsCamera()">Reset View</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-layout-container">
+            <!-- Main Content Area -->
+            <main class="news-main-content">
+
+                <!-- Featured Story -->
+                <div class="concept-card">
+                    <h2>Featured Story: Nancy Grace Roman Space Telescope Countdown</h2>
+                    <p>NASA has officially scheduled the launch of the <strong>Nancy Grace Roman Space Telescope</strong> for <strong>August 30, 2026</strong>. Departing from Kennedy Space Center on a SpaceX Falcon Heavy, the observatory will head to the Sun-Earth L2 Lagrange point. Equipped with its <strong>Wide Field Instrument</strong>, Roman will image sky areas 100 times larger than Hubble to map billions of galaxies and pioneer high-contrast exoplanet direct imaging.</p>
+                </div>
+
+                <!-- Latest Updates -->
+                <div class="concept-card">
+                    <h2>Latest Updates</h2>
+                    <p><strong>SPIE Copenhagen 2026:</strong> The astronomical engineering community recently convened at the <strong>SPIE Astronomical Telescopes + Instrumentation</strong> conference in Copenhagen, highlighting breakthroughs in adaptive optics, cryogenic detectors, and next-gen space hardware.</p>
+                    <p><strong>PRIMA Mission Milestones:</strong> Canada’s participation in the upcoming NASA <strong>PRIMA</strong> far-infrared space observatory concept advanced following successful technical review milestones and critical Fourier Transform Spectrometer Mechanism integration planning.</p>
+                </div>
+
+                <!-- Trending -->
+                <div class="concept-card">
+                    <h2>Trending</h2>
+                    <p>High-interest topics driving current discussions in the astronomical engineering community include segmented primary mirror phasing, cryogenic infrared focal plane arrays, and machine learning pipelines for automated transient detection.</p>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="concept-card">
+                    <h2>Upcoming Events</h2>
+                    <p>Global symposia, calibration workshops, and technical exchange meetings focusing on extreme adaptive optics and future space observatory architectures.</p>
+                </div>
+
+                <!-- Research Highlights -->
+                <div class="concept-card">
+                    <h2>Research Highlights</h2>
+                    <p>Key publications and peer-reviewed breakthroughs detailing novel photon-counting detectors and integrated astrophotonic circuits from leading academic journals.</p>
+                </div>
+
+                <!-- Instrument Development -->
+                <div class="concept-card">
+                    <h2>Instrument Development</h2>
+                    <p>Engineering progress reports on focal plane arrays, high-resolution echelle spectrographs, and advanced starlight suppression coronagraphs.</p>
+                </div>
+
+                <!-- Observatory Status -->
+                <div class="concept-card">
+                    <h2>Observatory Status</h2>
+                    <p>Operational updates, real-time seeing logs, and maintenance schedules for major ground and space-borne world facilities.</p>
+                </div>
+
+                <!-- Mission Updates -->
+                <div class="concept-card">
+                    <h2>Mission Updates</h2>
+                    <p>Flight hardware integration, hydrazine fueling milestones, and orbital telemetry logs from active space missions.</p>
+                </div>
+
+                <!-- Technology -->
+                <div class="concept-card">
+                    <h2>Technology</h2>
+                    <p>Emerging hardware architectures, superconducting transition-edge sensors, MKIDs, and deep-space cryogenic cooling advancements.</p>
+                </div>
+
+                <!-- Publications -->
+                <div class="concept-card">
+                    <h2>Publications</h2>
+                    <p>Newly released technical papers, whitepapers, and SPIE proceedings covering instrumentation innovations.</p>
+                </div>
+
+                <!-- Workshops -->
+                <div class="concept-card">
+                    <h2>Workshops</h2>
+                    <p>Hands-on training sessions and specialized technical working group meetings for next-gen data reduction pipelines.</p>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="concept-card">
+                    <h2>Newsletter</h2>
+                    <p>Subscribe to our weekly digest for curated news on astronomical hardware, telescope optics, and space missions.</p>
+                </div>
+
+                <!-- Categories Section -->
+                <h2>Categories</h2>
+
+                <div class="concept-card">
+                    <h3>🔭 Telescope & Observatory News</h3>
+                    <p><strong>New Observatory Construction:</strong> Groundbreaking and site infrastructure development for next-generation extremely large facilities.</p>
+                    <p><strong>First Light:</strong> Initial operational imaging milestones for newly commissioned telescopes.</p>
+                    <p><strong>Adaptive Optics:</strong> Real-time wavefront correction implementations and laser guide star upgrades.</p>
+                    <p><strong>Mirror Installation:</strong> Segmented mirror integration and primary mirror polishing updates.</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>🛰 Space Mission Updates</h3>
+                    <p><strong>NASA Missions:</strong> Status reports on flagship, Discovery, and Explorer class programs including Roman and JWST.</p>
+                    <p><strong>ESA Missions:</strong> European Space Agency cosmic vision and orbital developments.</p>
+                    <p><strong>CubeSat Missions:</strong> Low-cost distributed space science platforms.</p>
+                </div>
+
+            </main>
+
+            <!-- Dynamic Sidebar -->
+            <aside class="news-sidebar">
+                <div class="sidebar-widget">
+                    <h3>🔴 Breaking News</h3>
+                    <p>Roman Space Telescope scheduled for August 30, 2026 launch on Falcon Heavy.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>📅 Upcoming Events</h3>
+                    <p>Countdown timers and calendar links for upcoming SPIE and IAU technical conferences.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>🚀 Launch Countdown</h3>
+                    <p>Active launch timelines for the Nancy Grace Roman Space Telescope and orbital payloads.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>🔭 Observatory Status</h3>
+                    <p>Real-time operational condition, weather logs, and seeing conditions for major global facilities.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>📈 Trending Research</h3>
+                    <p>Most-read papers and citation metrics from recent arXiv and journal publications.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>📰 Latest Publications</h3>
+                    <p>Direct links to fresh pre-prints and peer-reviewed instrumentation breakthroughs.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>🎥 Featured Video</h3>
+                    <p>Embedded documentation of mirror coating, cleanroom integration, and on-sky testing.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>🛰 Mission Tracker</h3>
+                    <p>Orbital telemetry, distance metrics, and health indicators for active space observatories.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>🌎 International Collaborations</h3>
+                    <p>Multinational partnership updates across ESO, NASA, ESA, and global consortia.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>📢 Funding Opportunities</h3>
+                    <p>Grants, fellowship calls, and proposal deadlines for instrumentation research.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Astronomical Instrumentation Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- Three.js Interactive News Telemetry Simulation Script -->
+    <script>
+        let newsScene, newsCamera, newsRenderer, telemetryMode = 0;
+        let newsObjects = [];
+        let newsClock = new THREE.Clock();
+
+        const telemetryNames = [
+            "Nancy Grace Roman (L2 Orbit)",
+            "James Webb Space Telescope (JWST)",
+            "Ground Extremely Large Telescope (ELT)"
+        ];
+
+        function initNewsSimulation() {
+            const container = document.getElementById('newsAnimationCanvas');
+            if (!container) return;
+
+            newsScene = new THREE.Scene();
+            newsCamera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            newsCamera.position.set(0, 8, 18);
+            newsCamera.lookAt(0, 0, 0);
+
+            newsRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            newsRenderer.setSize(container.clientWidth, container.clientHeight);
+            newsRenderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(newsRenderer.domElement);
+
+            // Lighting
+            const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+            newsScene.add(ambient);
+            const pointLight = new THREE.PointLight(0xef4444, 2.5, 50);
+            pointLight.position.set(5, 10, 5);
+            newsScene.add(pointLight);
+
+            loadNewsTelemetry(telemetryMode);
+            animateNewsSim();
+
+            window.addEventListener('resize', onNewsResize);
+        }
+
+        function clearNewsObjects() {
+            while(newsObjects.length > 0) {
+                const obj = newsObjects.pop();
+                newsScene.remove(obj);
+            }
+        }
+
+        function loadNewsTelemetry(mode) {
+            clearNewsObjects();
+            document.getElementById('currentTelemetryMission').innerText = telemetryNames[mode];
+
+            if (mode === 0) {
+                // Roman Space Telescope Telemetry Model
+                const group = new THREE.Group();
+                const bodyMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7 });
+                const solarMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.3 });
+
+                const bodyGeo = new THREE.CylinderGeometry(0.8, 0.8, 5, 32);
+                const body = new THREE.Mesh(bodyGeo, bodyMat);
+                body.rotation.z = Math.PI / 2;
+                group.add(body);
+
+                const panelGeo = new THREE.BoxGeometry(4, 0.1, 1.5);
+                const panel1 = new THREE.Mesh(panelGeo, solarMat);
+                panel1.position.set(0, 1.5, 0);
+                group.add(panel1);
+
+                newsScene.add(group);
+                newsObjects.push(group);
+                window.activeTelemetry = group;
+
+            } else if (mode === 1) {
+                // JWST Segmented Hexagonal Mirror Model
+                const group = new THREE.Group();
+                const mirrorMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.1 });
+
+                for(let i = 0; i < 7; i++) {
+                    const hexGeo = new THREE.CylinderGeometry(1.0, 1.0, 0.2, 6);
+                    const hex = new THREE.Mesh(hexGeo, mirrorMat);
+                    if (i > 0) {
+                        const angle = ((i - 1) / 6) * Math.PI * 2;
+                        hex.position.x = Math.cos(angle) * 1.9;
+                        hex.position.y = Math.sin(angle) * 1.9;
+                    }
+                    group.add(hex);
+                }
+
+                newsScene.add(group);
+                newsObjects.push(group);
+                window.activeTelemetry = group;
+
+            } else if (mode === 2) {
+                // Ground ELT Dome & Structure Model
+                const group = new THREE.Group();
+                const baseMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
+                const trussMat = new THREE.MeshStandardMaterial({ color: 0xef4444, wireframe: true });
+
+                const baseGeo = new THREE.CylinderGeometry(3, 3.5, 2, 32);
+                const base = new THREE.Mesh(baseGeo, baseMat);
+                group.add(base);
+
+                const domeGeo = new THREE.SphereGeometry(2.5, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+                const dome = new THREE.Mesh(domeGeo, trussMat);
+                dome.position.y = 1;
+                group.add(dome);
+
+                newsScene.add(group);
+                newsObjects.push(group);
+                window.activeTelemetry = group;
+            }
+        }
+
+        function switchNewsTelemetry() {
+            telemetryMode = (telemetryMode + 1) % 3;
+            loadNewsTelemetry(telemetryMode);
+        }
+
+        function resetNewsCamera() {
+            newsCamera.position.set(0, 8, 18);
+            newsCamera.lookAt(0, 0, 0);
+        }
+
+        function animateNewsSim() {
+            requestAnimationFrame(animateNewsSim);
+            const t = newsClock.getElapsedTime();
+
+            if (window.activeTelemetry) {
+                window.activeTelemetry.rotation.y = t * 0.3;
+            }
+
+            newsRenderer.render(newsScene, newsCamera);
+        }
+
+        function onNewsResize() {
+            const container = document.getElementById('newsAnimationCanvas');
+            if (!container) return;
+            newsCamera.aspect = container.clientWidth / container.clientHeight;
+            newsCamera.updateProjectionMatrix();
+            newsRenderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        window.onload = initNewsSimulation;
+    </script>
+</body>
+</html>

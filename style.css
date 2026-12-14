@@ -1,0 +1,184 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0b0d19;
+    color: #e0e6ed;
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+header {
+    background: rgba(11, 13, 25, 0.95);
+    border-bottom: 1px solid #1f293d;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.1rem 2rem; /* Reduced top and bottom padding to bring the header bounds closer */
+}
+
+/* Logo Image Styling */
+.logo-link {
+    display: inline-block;
+    height: 95px;      /* Keeps the exact large logo size */
+    line-height: 0;
+}
+
+.logo-img {
+    height: 100%;      
+    width: auto;       
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+.logo-img:hover {
+    opacity: 0.8;
+}
+
+/* Navigation Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #64ffda;
+}
+
+/* Main Content Area */
+main {
+    max-width: 1000px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Homepage Overview Grid & Cards */
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.card {
+    background-color: #131829;
+    border: 1px solid #1f293d;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #64ffda;
+}
+
+.card-img-container {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    background-color: #1a2238;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-img {
+    transform: scale(1.05);
+}
+
+.card-img-placeholder {
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+    background-color: #1a2238;
+}
+
+.history-bg { background: linear-gradient(135deg, #232526, #414345); }
+.news-bg { background: linear-gradient(135deg, #141e30, #243b55); }
+.research-bg { background: linear-gradient(135deg, #2b5876, #4e4376); }
+.instrumentation-bg { background: linear-gradient(135deg, #3a6073, #16222a); }
+.astrosim-bg { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+.workshops-bg { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    margin-bottom: 1.2rem;
+}
+
+.card-btn {
+    text-decoration: none;
+    color: #64ffda;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.card-btn:hover {
+    opacity: 0.8;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid #1f293d;
+    color: #64748b;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+}

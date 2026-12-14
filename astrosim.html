@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroSim | Research Project Portal Framework</title>
+    <!-- MathJax Configuration for Scientific Equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Three.js for Interactive AstroSim Graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .astrosim-sim-box {
+            width: 100%;
+            height: 340px;
+            background: #07090e;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .sim-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+        .sim-action-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .sim-action-btn:hover { background: #7c3aed; }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Astro Instrumentation Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="physics.html">Physics</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="instrumentation.html">Instrumentation</a></li>
+                <li><a href="astrosim.html" class="active">AstroSim</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        <h1>AstroSim Research Project Portal Framework</h1>
+        <p>Simulation-Based Astronomy, Instrumentation, Engineering & Computational Research Portal housing an expansive library of interactive digital twin projects.</p>
+        
+        <div class="content-section">
+            <img src="astrosim.png" alt="AstroSim Simulation Framework" class="page-img">
+            <p class="image-credit">Image credit: TopUniversities</p>
+        </div>
+
+        <!-- Interactive 3D AstroSim Digital Twin Visualizer Widget -->
+        <div class="concept-card" style="border: 2px solid #8b5cf6;">
+            <h3>🌌 Interactive AstroSim Digital Twin Visualizer</h3>
+            <p>Explore real-time 3D simulations of stellar evolution models, radio telescope beamforming arrays, and spacecraft payloads.</p>
+            <div id="astrosimAnimationCanvas" class="astrosim-sim-box">
+                <div class="sim-controls">
+                    <span>Active Simulation: <strong id="currentAstroSimProject">Stellar Evolution Core</strong></span>
+                    <button class="sim-action-btn" onclick="switchAstroSimModel()">Switch Model</button>
+                    <button class="sim-action-btn" onclick="resetAstroSimCamera()">Reset View</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="astrosim-portal">
+            <h2>Library Overview & Architecture</h2>
+            <p>The AstroSim framework integrates over 130 simulation modules spanning astrophysical phenomena, space instrument design, AI-driven data pipelines, and quantum technologies.</p>
+
+            <!-- Featured Project Cards Grid -->
+            <div class="project-grid">
+                <div class="concept-card">
+                    <h3>🌌 Stellar Evolution Simulator</h3>
+                    <p><strong>Physics:</strong> Nuclear Fusion, Hydrostatic Equilibrium</p>
+                    <p><strong>Code:</strong> Python / MESA</p>
+                    <p><strong>Level:</strong> Advanced</p>
+                    <a href="projects/stellar-evolution.html" class="btn">[Explore Project]</a>
+                </div>
+
+                <div class="concept-card">
+                    <h3>📡 Radio Telescope Array Simulator</h3>
+                    <p><strong>Physics:</strong> Aperture Synthesis, Beamforming</p>
+                    <p><strong>Code:</strong> HFSS / CST / MATLAB</p>
+                    <p><strong>Level:</strong> Advanced</p>
+                    <a href="projects/radio-array.html" class="btn">[Explore Project]</a>
+                </div>
+
+                <div class="concept-card">
+                    <h3>🔭 Spectrograph Simulator</h3>
+                    <p><strong>Physics:</strong> Diffraction, Dispersion, Detector Response</p>
+                    <p><strong>Code:</strong> Python / NumPy</p>
+                    <p><strong>Level:</strong> Intermediate</p>
+                    <a href="projects/spectrograph.html" class="btn">[Explore Project]</a>
+                </div>
+
+                <div class="concept-card">
+                    <h3>🛰️ CubeSat Payload Simulator</h3>
+                    <p><strong>Architecture:</strong> Optics, Thermal, Power, Communication</p>
+                    <p><strong>Code:</strong> STK / GMAT / Python</p>
+                    <p><strong>Level:</strong> Advanced</p>
+                    <a href="projects/cubeSat.html" class="btn">[Explore Project]</a>
+                </div>
+
+                <div class="concept-card">
+                    <h3>🤖 AI Exoplanet Discovery</h3>
+                    <p><strong>Methods:</strong> Neural Networks, Time-series ML</p>
+                    <p><strong>Data:</strong> Kepler, TESS</p>
+                    <p><strong>Level:</strong> Advanced</p>
+                    <a href="projects/AI-exoplanet.html" class="btn">[Explore Project]</a>
+                </div>
+            </div>
+
+            <!-- Complete Project Library Structure Table -->
+            <div class="concept-card" style="margin-top: 2rem;">
+                <h3>Complete AstroSim Research Library Categories</h3>
+                <table style="width:100%; border-collapse: collapse; margin-top: 1rem;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #ccc; text-align: left;">
+                            <th style="padding: 8px;">Research Domain</th>
+                            <th style="padding: 8px;">Active Simulation Projects</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px;">Astronomy</td><td style="padding: 8px;">15 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Instrumentation</td><td style="padding: 8px;">20 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Space Engineering</td><td style="padding: 8px;">15 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Robotics</td><td style="padding: 8px;">10 Projects</td></tr>
+                        <tr><td style="padding: 8px;">AI / ML</td><td style="padding: 8px;">15 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Data Science</td><td style="padding: 8px;">10 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Particle Physics</td><td style="padding: 8px;">15 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Computational Physics</td><td style="padding: 8px;">15 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Materials & Electronics</td><td style="padding: 8px;">10 Projects</td></tr>
+                        <tr><td style="padding: 8px;">Quantum Technologies</td><td style="padding: 5 Projects;</td></tr>
+                        <tr style="border-top: 2px solid #ccc; font-weight: bold;"><td style="padding: 8px;">Total Library Scale</td><td style="padding: 8px;">~130 AstroSim Projects</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Astronomical Instrumentation Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- Three.js Interactive AstroSim Simulation Script -->
+    <script>
+        let astrosimScene, astrosimCamera, astrosimRenderer, astrosimMode = 0;
+        let astrosimObjects = [];
+        let astrosimClock = new THREE.Clock();
+
+        const astrosimProjectNames = [
+            "Stellar Evolution Core",
+            "Radio Telescope Array Interferometer",
+            "CubeSat Orbital Payload Model"
+        ];
+
+        function initAstroSimSimulation() {
+            const container = document.getElementById('astrosimAnimationCanvas');
+            if (!container) return;
+
+            astrosimScene = new THREE.Scene();
+            astrosimCamera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            astrosimCamera.position.set(0, 6, 16);
+            astrosimCamera.lookAt(0, 0, 0);
+
+            astrosimRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            astrosimRenderer.setSize(container.clientWidth, container.clientHeight);
+            astrosimRenderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(astrosimRenderer.domElement);
+
+            // Lighting
+            const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+            astrosimScene.add(ambient);
+            const pointLight = new THREE.PointLight(0x8b5cf6, 2.5, 50);
+            pointLight.position.set(5, 10, 5);
+            astrosimScene.add(pointLight);
+
+            loadAstroSimModel(astrosimMode);
+            animateAstroSimSim();
+
+            window.addEventListener('resize', onAstroSimResize);
+        }
+
+        function clearAstroSimObjects() {
+            while(astrosimObjects.length > 0) {
+                const obj = astrosimObjects.pop();
+                astrosimScene.remove(obj);
+            }
+        }
+
+        function loadAstroSimModel(mode) {
+            clearAstroSimObjects();
+            document.getElementById('currentAstroSimProject').innerText = astrosimProjectNames[mode];
+
+            if (mode === 0) {
+                // Stellar Evolution Core (Pulsating Star Model)
+                const group = new THREE.Group();
+                const starMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, roughness: 0.2 });
+                const coronaMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.4 });
+
+                const coreGeo = new THREE.SphereGeometry(2, 32, 32);
+                const core = new THREE.Mesh(coreGeo, starMat);
+                group.add(core);
+
+                const coronaGeo = new THREE.SphereGeometry(2.8, 16, 16);
+                const corona = new THREE.Mesh(coronaGeo, coronaMat);
+                group.add(corona);
+
+                astrosimScene.add(group);
+                astrosimObjects.push(group);
+                window.activeAstroSimObj = group;
+
+            } else if (mode === 1) {
+                // Radio Telescope Array Interferometer Nodes
+                const group = new THREE.Group();
+                const dishMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8 });
+                const baseMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
+
+                for(let x = -1; x <= 1; x++) {
+                    for(let z = -1; z <= 1; z++) {
+                        const subGroup = new THREE.Group();
+                        const dishGeo = new THREE.ConeGeometry(0.8, 0.5, 16, 1, true);
+                        const dish = new THREE.Mesh(dishGeo, dishMat);
+                        dish.rotation.x = Math.PI;
+                        dish.position.y = 0.5;
+                        subGroup.add(dish);
+
+                        const baseGeo = new THREE.CylinderGeometry(0.2, 0.3, 1, 16);
+                        const base = new THREE.Mesh(baseGeo, baseMat);
+                        subGroup.add(base);
+
+                        subGroup.position.set(x * 2.5, 0, z * 2.5);
+                        group.add(subGroup);
+                    }
+                }
+
+                astrosimScene.add(group);
+                astrosimObjects.push(group);
+                window.activeAstroSimObj = group;
+
+            } else if (mode === 2) {
+                // CubeSat Payload Simulation Model
+                const group = new THREE.Group();
+                const frameMat = new THREE.MeshStandardMaterial({ color: 0xc0c0c0, metalness: 0.9 });
+                const panelMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.3 });
+
+                const bodyGeo = new THREE.BoxGeometry(2, 3, 2);
+                const body = new THREE.Mesh(bodyGeo, frameMat);
+                group.add(body);
+
+                const panelGeo = new THREE.BoxGeometry(4, 0.05, 1.5);
+                const panel1 = new THREE.Mesh(panelGeo, panelMat);
+                panel1.position.set(3, 0, 0);
+                group.add(panel1);
+
+                const panel2 = new THREE.Mesh(panelGeo, panelMat);
+                panel2.position.set(-3, 0, 0);
+                group.add(panel2);
+
+                astrosimScene.add(group);
+                astrosimObjects.push(group);
+                window.activeAstroSimObj = group;
+            }
+        }
+
+        function switchAstroSimModel() {
+            astrosimMode = (astrosimMode + 1) % 3;
+            loadAstroSimModel(astrosimMode);
+        }
+
+        function resetAstroSimCamera() {
+            astrosimCamera.position.set(0, 6, 16);
+            astrosimCamera.lookAt(0, 0, 0);
+        }
+
+        function animateAstroSimSim() {
+            requestAnimationFrame(animateAstroSimSim);
+            const t = astrosimClock.getElapsedTime();
+
+            if (window.activeAstroSimObj) {
+                window.activeAstroSimObj.rotation.y = t * 0.3;
+                if (astrosimMode === 0) {
+                    const scale = 1 + Math.sin(t * 3) * 0.08;
+                    window.activeAstroSimObj.scale.set(scale, scale, scale);
+                } else {
+                    window.activeAstroSimObj.scale.set(1, 1, 1);
+                }
+            }
+
+            astrosimRenderer.render(astrosimScene, astrosimCamera);
+        }
+
+        function onAstroSimResize() {
+            const container = document.getElementById('astrosimAnimationCanvas');
+            if (!container) return;
+            astrosimCamera.aspect = container.clientWidth / container.clientHeight;
+            astrosimCamera.updateProjectionMatrix();
+            astrosimRenderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        window.onload = initAstroSimSimulation;
+    </script>
+</body>
+</html>

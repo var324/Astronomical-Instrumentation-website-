@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics | Astronomical Instrumentation</title>
+    <!-- MathJax Configuration for Scientific Equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Three.js for 2D/3D Interactive Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .physics-sim-box {
+            width: 100%;
+            height: 320px;
+            background: #07090e;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .sim-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+        .sim-action-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .sim-action-btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Astro Instrumentation Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="physics.html" class="active">Physics</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="instrumentation.html">Instrumentation</a></li>
+                <li><a href="astrosim.html">AstroSim</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        <h1>Astrophysical Principles & Physics</h1>
+        <p>Comprehensive reference guide covering exhaustive technical definitions, rigorous mathematical formulations, and physical principles for the complete curriculum with optimal spacing and structure.</p>
+        
+        <div class="content-section">
+            <img src="physics.png" alt="Physics and Astronomy" class="page-img">
+            <p class="image-credit">Image credit: TopUniversities</p>
+        </div>
+
+        <!-- Interactive 3D Physics Animation Widget -->
+        <div class="concept-card" style="border: 2px solid #3b82f6;">
+            <h3>🪐 Interactive 3D Physics & Wave Simulation Suite</h3>
+            <p>Real-time interactive animation demonstrating orbital mechanics, electromagnetic waves, and photon interactions.</p>
+            <div id="physicsAnimationCanvas" class="physics-sim-box">
+                <div class="sim-controls">
+                    <span>Simulation: <strong id="currentSimName">Keplerian Orbital Mechanics</strong></span>
+                    <button class="sim-action-btn" onclick="switchSimulationMode()">Switch Animation</button>
+                    <button class="sim-action-btn" onclick="resetSimCamera()">Reset View</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="physics-topics-extended">
+            <h2>Detailed Core Curriculum & Definitions</h2>
+
+            <!-- 1. Foundations of Physics -->
+            <div class="concept-card">
+                <h3>1. Foundations of Physics</h3>
+                
+                <p><strong>1.1 What is Physics?:</strong> The fundamental natural science dedicated to studying matter, motion, energy, space, and time through quantitative experimentation and mathematical modeling.</p>
+                <p>- <em>Scientific Method:</em> The iterative framework of making empirical observations, formulating testable hypotheses, executing controlled experiments, analyzing data, and peer-reviewing theoretical models.</p>
+                <p>- <em>SI Units:</em> The International System of Units establishing universally recognized base standards for physical quantities (meter for length, kilogram for mass, second for time, ampere for electric current, kelvin for thermodynamic temperature, mole for substance amount, and candela for luminous intensity).</p>
+                <p>- <em>Dimensions:</em> The qualitative nature of physical quantities expressed as algebraic combinations of fundamental base dimensions ($[L], [M], [T], [I], [\Theta]$).</p>
+                <p>- <em>Significant Figures:</em> The digits in any measurement or calculation result that carry genuine interpretive meaning regarding the precision and reliability of the instrument used.</p>
+                <p>- <em>Measurement Errors:</em> Discrepancies between experimentally obtained values and true theoretical standards, categorized into systematic errors (predictable instrumental or environmental offsets) and random errors (unpredictable fluctuations).</p>
+                <p>- <em>Uncertainty:</em> The quantified numerical bounds or estimated dispersion of values that could reasonably be attributed to a measured physical quantity, expressed as $\Delta x$ or via error propagation formulas such as:</p>
+                $$\sigma_z = \sqrt{\left(\frac{\partial z}{\partial x}\sigma_x\right)^2 + \left(\frac{\partial z}{\partial y}\sigma_y\right)^2}$$
+                
+                <p><strong>1.2 Mathematical Tools:</strong></p>
+                <p>- <em>Algebra:</em> The manipulation of symbols, polynomials, and equations to solve for unknown physical parameters and scale physical laws.</p>
+                <p>- <em>Geometry:</em> The branch of mathematics concerning spatial properties, shapes, surface areas, volumes, and intersecting lines.</p>
+                <p>- <em>Trigonometry:</em> The study of relationships involving triangle side lengths and angles, crucial for angular resolution calculations, celestial triangulation, and stellar parallax.</p>
+                <p>- <em>Vectors:</em> Directed mathematical quantities possessing both a scalar magnitude and a directional orientation in space (e.g., velocity $\vec{v}$, electric field $\vec{E}$).</p>
+                <p>- <em>Complex Numbers:</em> Numbers structured with real and imaginary components ($z = a + bi = re^{i\theta}$), essential for describing alternating current impedance, quantum wave functions, and phase shifts in oscillatory waves.</p>
+                <p>- <em>Calculus Overview:</em> The mathematical study of continuous change, utilizing derivatives ($df/dt$) to determine instantaneous rates of change and integrals ($\int f(x) dx$) to calculate accumulations.</p>
+                <p>- <em>Differential Equations:</em> Equations relating unknown functions to their derivatives, serving as the foundational language governing fluid dynamics, wave propagation, and gravitational orbital mechanics.</p>
+                <p>- <em>Probability & Statistics:</em> Mathematical tools for handling random variables, calculating measurement distributions, evaluating standard deviations ($\sigma$), and establishing confidence intervals for experimental data sets.</p>
+
+                <p><strong>1.3 Physical Constants:</strong> Invariant universal parameters that dictate the scaling of physical laws across the cosmos.</p>
+                <p>- <em>Speed of Light ($c$):</em></p>
+                $$c = 299,792,458 \text{ m}\cdot\text{s}^{-1}$$
+                <p>representing the universal speed limit for all massless particles, electromagnetic radiation, and causal interactions in a vacuum.</p>
+                <p>- <em>Planck Constant ($h$):</em></p>
+                $$h \approx 6.62607015 \times 10^{-34} \text{ J}\cdot\text{s}$$
+                <p>the fundamental quantum scaling parameter linking a photon's frequency to its energy.</p>
+                <p>- <em>Gravitational Constant ($G$):</em></p>
+                $$G \approx 6.67430 \times 10^{-11} \text{ m}^3\cdot\text{kg}^{-1}\cdot\text{s}^{-2}$$
+                <p>determining the proportional strength of gravitational attraction between masses.</p>
+                <p>- <em>Boltzmann Constant ($k_B$):</em></p>
+                $$k_B \approx 1.380649 \times 10^{-23} \text{ J}\cdot\text{K}^{-1}$$
+                <p>connecting macroscopic thermodynamic temperature directly to the average microscopic kinetic energy of particles.</p>
+                <p>- <em>Stefan-Boltzmann Constant ($\sigma$):</em></p>
+                $$\sigma = \frac{2\pi^5 k_B^4}{15 h^3 c^2} \approx 5.670374 \times 10^{-8} \text{ W}\cdot\text{m}^{-2}\cdot\text{K}^{-4}$$
+                <p>governing total blackbody radiative power output relative to surface temperature.</p>
+                <p>- <em>Elementary Charge ($e$):</em></p>
+                $$e \approx 1.60217663 \times 10^{-19} \text{ C}$$
+                <p>the absolute electric charge magnitude carried by a single proton or electron.</p>
+            </div>
+
+            <!-- 2. Classical Mechanics -->
+            <div class="concept-card">
+                <h3>2. Classical Mechanics</h3>
+                
+                <p><strong>Motion:</strong></p>
+                <p>- <em>Position:</em> Defines spatial location $\vec{r}(t)$ relative to a chosen coordinate frame.</p>
+                <p>- <em>Velocity:</em> The vector rate of change of position over time, expressed as:</p>
+                $$\vec{v} = \frac{d\vec{r}}{dt}$$
+                <p>- <em>Acceleration:</em> The vector rate of change of velocity over time, expressed as:</p>
+                $$\vec{a} = \frac{d\vec{v}}{dt}$$
+                <p>- <em>Projectile Motion:</em> Two-dimensional kinematic motion experienced under uniform gravitational acceleration $\vec{g}$, governed by equations such as:</p>
+                $$y(t) = v_0 t - \frac{1}{2}gt^2$$
+                <p>- <em>Circular Motion:</em> Motion along a curved circular path requiring a constant inward centripetal acceleration:</p>
+                $$a_c = \frac{v^2}{r} = \omega^2 r$$
+                
+                <p><strong>Newton's Laws:</strong> First law states objects maintain constant velocity unless acted upon by a net external force; second law establishes:</p>
+                $$\vec{F} = \frac{d\vec{p}}{dt} = m\vec{a}$$
+                <p>third law dictates action-reaction pairs:</p>
+                $$\vec{F}_{12} = -\vec{F}_{21}$$
+                
+                <p><strong>Work & Energy:</strong></p>
+                <p>- <em>Kinetic Energy:</em> Mechanical energy due to motion, expressed as:</p>
+                $$K = \frac{1}{2}mv^2$$
+                <p>- <em>Potential Energy:</em> Stored energy due to position in a conservative field, such as gravitational potential:</p>
+                $$U = mgh$$
+                <p>or Newton's law of gravitation:</p>
+                $$U = -\frac{GMm}{r}$$
+                <p>- <em>Conservation of Energy:</em> Total mechanical energy remains constant in conservative systems:</p>
+                $$E_{\text{total}} = K + U = \text{const}$$
+                
+                <p><strong>Momentum:</strong> Linear momentum vector defined as:</p>
+                $$\vec{p} = m\vec{v}$$
+                <p>conserved in all collision interactions ($\sum \vec{p}_{\text{initial}} = \sum \vec{p}_{\text{final}}$).</p>
+                
+                <p><strong>Rotational Motion:</strong> Mechanics of spinning bodies governed by torque $\vec{\tau} = \vec{r} \times \vec{F}$, angular momentum $\vec{L} = I\vec{\omega}$, and moment of inertia:</p>
+                $$I = \int r^2 dm$$
+                
+                <p><strong>Oscillations:</strong> Repetitive fluctuations obeying harmonic differential equations of the form:</p>
+                $$\frac{d^2x}{dt^2} + \omega_0^2 x = 0$$
+                
+                <p><strong>Waves:</strong> Spatiotemporal disturbances satisfying the general wave equation:</p>
+                $$\frac{\partial^2 u}{\partial t^2} = v^2 \nabla^2 u$$
+            </div>
+
+            <!-- 3. Thermodynamics -->
+            <div class="concept-card">
+                <h3>3. Thermodynamics</h3>
+                <p><strong>Temperature:</strong> A quantitative measure of the average translational kinetic energy of microscopic particles within a substance ($E_k = \frac{3}{2}k_BT$).</p>
+                <p><strong>Heat:</strong> Thermal energy transferred across a system boundary driven exclusively by a temperature gradient ($dQ = T dS$).</p>
+                <p><strong>Thermal Equilibrium:</strong> The steady state condition wherein two physical systems in thermal contact cease to exchange net heat energy because they share identical temperatures ($dT = 0$).</p>
+                <p><strong>Ideal Gas Law:</strong> Macroscopic equation of state relating absolute pressure, volume, temperature, and moles:</p>
+                $$PV = nRT = N k_B T$$
+                <p><strong>Laws of Thermodynamics:</strong> Zeroth law (transitivity of thermal equilibrium); First law ($dU = dQ - dW$); Second law ($dS \ge 0$); Third law ($S \to 0$ as $T \to 0$).</p>
+                <p><strong>Entropy:</strong> Thermodynamic state function defined via Boltzmann's entropy formula:</p>
+                $$S = k_B \ln \Omega$$
+                <p><strong>Heat Transfer:</strong> Transmission mechanisms occurring via conduction ($q = -k \nabla T$), convection, and thermal radiation ($j = \sigma T^4$).</p>
+            </div>
+
+            <!-- 4. Electromagnetism -->
+            <div class="concept-card">
+                <h3>4. Electromagnetism</h3>
+                <p><strong>Electric Fields:</strong> Vector fields generated by stationary or moving electric charges exerting electrostatic forces.</p>
+                <p><strong>Magnetic Fields:</strong> Vector fields produced by moving charges or intrinsic particle magnetic moments exerting forces on current-carrying conductors.</p>
+                <p><strong>Maxwell's Equations:</strong> Unified differential field equations:</p>
+                $$\nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0}, \quad \nabla \cdot \vec{B} = 0$$
+                $$\nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t}, \quad \nabla \times \vec{B} = \mu_0\vec{J} + \mu_0\varepsilon_0\frac{\partial \vec{E}}{\partial t}$$
+                <p><strong>Electromagnetic Waves:</strong> Coupled oscillating fields propagating at speed:</p>
+                $$c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}}$$
+                <p><strong>Polarization:</strong> Spatial orientation of the electric field vector oscillation plane.</p>
+                <p><strong>Radiation:</strong> Emission of energy via Poynting vector flux:</p>
+                $$\vec{S} = \frac{1}{\mu_0}(\vec{E} \times \vec{B})$$
+            </div>
+
+            <!-- 5. Light & Optics -->
+            <div class="concept-card">
+                <h3>5. Light & Optics</h3>
+                <p><strong>Nature of Light:</strong> Dual wave-particle phenomenon with photon energy:</p>
+                $$E = h\nu = \hbar \omega$$
+                <p><strong>Optics Phenomena:</strong> Reflection ($\theta_i = \theta_r$); Refraction governed by Snell's Law ($n_1 \sin\theta_1 = n_2 \sin\theta_2$); Dispersion (wavelength-dependent refractive index variation); Diffraction limit ($\theta \approx 1.22 \frac{\lambda}{D}$); Interference fringe spacing ($d \sin\theta = m\lambda$).</p>
+                <p><strong>Optical Systems:</strong> Precision hardware assemblies incorporating lens maker equations:</p>
+                $$\frac{1}{f} = (n - 1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)$$
+                <p>curved reflective mirrors, and telescopes.</p>
+            </div>
+
+            <!-- 6. Quantum Physics -->
+            <div class="concept-card">
+                <h3>6. Quantum Physics</h3>
+                <p><strong>Photons:</strong> Quantized energy packets with relativistic momentum:</p>
+                $$p = \frac{h}{\lambda} = \frac{E}{c}$$
+                <p><strong>Wave-Particle Duality:</strong> De Broglie wavelength relation:</p>
+                $$\lambda = \frac{h}{p}$$
+                <p><strong>Blackbody Radiation:</strong> Planck's law governing spectral radiance:</p>
+                $$B_\nu(\nu, T) = \frac{2h\nu^3}{c^2} \frac{1}{e^{\frac{h\nu}{k_B T}} - 1}$$
+                <p><strong>Photoelectric Effect:</strong> Maximum kinetic energy of emitted electrons:</p>
+                $$K_{\text{max}} = h\nu - \Phi$$
+                <p><strong>Atomic Energy Levels & Quantum Numbers:</strong> Quantized energy states defined by quantum integers ($n, l, m_l, m_s$), yielding Bohr model energy levels:</p>
+                $$E_n = -\frac{13.6 \text{ eV}}{n^2}$$
+            </div>
+
+            <!-- 7. Atomic Physics -->
+            <div class="concept-card">
+                <h3>7. Atomic Physics</h3>
+                <p><strong>Atomic Structure:</strong> Nucleus containing protons and neutrons surrounded by electron clouds.</p>
+                <p><strong>Electron Orbitals:</strong> Quantum mechanical spatial probability distributions derived from the Schrödinger wave equation ($\hat{H}\psi = E\psi$).</p>
+                <p><strong>Excitation & Ionization:</strong> Transitioning electrons between energy levels via photon absorption ($\Delta E = h\nu$) or complete removal requiring ionization energy $E_{\text{ion}}$.</p>
+                <p><strong>Atomic Transitions:</strong> Governed by quantum selection rules during photon emission or absorption.</p>
+            </div>
+
+            <!-- 8. Spectroscopy -->
+            <div class="concept-card">
+                <h3>8. Spectroscopy</h3>
+                <p><strong>Spectrum Types:</strong> Continuous spectrum (unbroken thermal rainbow), Emission spectrum (bright discrete lines), Absorption spectrum (dark lines stamped by cooler gas), and Line spectra.</p>
+                <p><strong>Classification & Lines:</strong> Spectral classification (OBAFGKM stellar temperature sequence); Fraunhofer lines (solar absorption lines); Spectral resolution defined as:</p>
+                $$R = \frac{\lambda}{\Delta \lambda}$$
+                <p><strong>Shifts:</strong> Doppler Shift, Redshift (wavelength elongation due to recession), and Blueshift (wavelength compression due to approach), modeled via:</p>
+                $$z = \frac{\lambda_{\text{observed}} - \lambda_{\text{rest}}}{\lambda_{\text{rest}}} \approx \frac{v}{c}$$
+            </div>
+
+            <!-- 9. Electromagnetic Spectrum -->
+            <div class="concept-card">
+                <h3>9. Electromagnetic Spectrum</h3>
+                <p><strong>Bands:</strong> Gamma rays, X-rays, Ultraviolet, Visible light, Infrared, Microwaves, and Radio waves.</p>
+                <p><strong>Metrics:</strong> Interrelation between frequency $\nu$, wavelength $\lambda$, and photon energy:</p>
+                $$c = \lambda \nu, \quad E = h\nu$$
+                <p><strong>Atmospheric Windows:</strong> Specific transmission bands within the electromagnetic spectrum capable of penetrating Earth's atmosphere.</p>
+            </div>
+
+            <!-- 10. Radiation Physics -->
+            <div class="concept-card">
+                <h3>10. Radiation Physics</h3>
+                <p><strong>Laws & Curves:</strong> Blackbody Planck curves, Wien's Displacement Law ($\lambda_{\text{max}} T = b \approx 2.898 \times 10^{-3} \text{ m}\cdot\text{K}$), and Stefan-Boltzmann Law ($F = \sigma T^4$).</p>
+                <p><strong>Photometry:</strong> Luminosity $L$, Flux:</p>
+                $$F = \frac{L}{4\pi d^2}$$
+                <p>Intensity, and Astronomical Magnitude scale linked via Pogson's ratio:</p>
+                $$m_1 - m_2 = -2.5 \log_{10}\left(\frac{F_1}{F_2}\right)$$
+            </div>
+
+            <!-- 11. Fourier Analysis -->
+            <div class="concept-card">
+                <h3>11. Fourier Analysis</h3>
+                <p><strong>Mathematical Principles:</strong> Decomposition of Periodic Signals, Fourier Series, continuous Fourier transform pair:</p>
+                $$\mathcal{F}\{f(t)\} = F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t} dt$$
+                <p>Power Spectrum calculation, Signal Processing, Noise Filtering, and Fast Fourier Transforms (FFT) for discrete computational processing.</p>
+                <p><strong>Applications in:</strong> Radio Astronomy (interferometry baseline correlation), Spectroscopy (Fourier transform spectrometers), Imaging (deconvolution), and Pulsars (timing analysis).</p>
+            </div>
+
+            <!-- 12. Astronomical Coordinate Systems -->
+            <div class="concept-card">
+                <h3>12. Astronomical Coordinate Systems</h3>
+                <p><strong>Horizon Coordinates:</strong> Altitude ($a$) and Azimuth ($A$).</p>
+                <p><strong>Equatorial Coordinates:</strong> Right Ascension ($\alpha$) and Declination ($\delta$) anchored to the celestial equator and vernal equinox.</p>
+                <p><strong>Galactic Coordinates:</strong> Aligned with the Milky Way plane ($l, b$).</p>
+                <p><strong>Ecliptic Coordinates:</strong> Aligned with Earth's orbital plane ($\lambda, \beta$).</p>
+                <p><strong>Global Geometry:</strong> Celestial Sphere models, Epochs, and axial Precession rates modeled via analytical rotation matrices.</p>
+            </div>
+
+            <!-- 13. Time in Astronomy -->
+            <div class="concept-card">
+                <h3>13. Time in Astronomy</h3>
+                <p><strong>Temporal Frameworks:</strong> Solar Time, Sidereal Time (tracking Earth rotation relative to vernal equinox: $\theta_{\text{GMST}}$), Julian Date (JD) continuous numbering, Universal Time, and Leap Seconds inserted to match Earth's rotational variations.</p>
+            </div>
+
+            <!-- 14. Observational Astronomy -->
+            <div class="concept-card">
+                <h3>14. Observational Astronomy</h3>
+                <p><strong>Atmospheric Factors:</strong> Atmospheric Seeing blur profiles, Extinction corrections modeled via air mass ($X \approx \sec z$), Sky Brightness, and Light Pollution mitigation.</p>
+            </div>
+
+            <!-- 15. Astrophysics Fundamentals -->
+            <div class="concept-card">
+                <h3>15. Astrophysics Fundamentals</h3>
+                <p><strong>Cosmic Systems:</strong> Gravitational physics, stellar evolution pathways, hydrostatic equilibrium equations:</p>
+                $$\frac{dP}{dr} = -\frac{G M(r) \rho(r)}{r^2}$$
+                <p>Galaxies, Nebulae, Black Hole Schwarzschild radius ($r_s = \frac{2GM}{c^2}$), Exoplanet transit photometry ($\Delta F / F \approx (R_p / R_*)^2$), and Cosmology incorporating Friedmann equations.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Astronomical Instrumentation Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- Three.js Interactive Animation Script -->
+    <script>
+        let scene, camera, renderer, activeMode = 0;
+        let animationObjects = [];
+        let clock = new THREE.Clock();
+
+        const simNames = [
+            "Keplerian Orbital Mechanics",
+            "Electromagnetic Wave Propagation",
+            "Quantum Photon Oscillation"
+        ];
+
+        function initPhysicsSimulation() {
+            const container = document.getElementById('physicsAnimationCanvas');
+            if (!container) return;
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.set(0, 12, 22);
+            camera.lookAt(0, 0, 0);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Lighting
+            const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+            scene.add(ambient);
+            const pointLight = new THREE.PointLight(0x3b82f6, 2.5, 50);
+            pointLight.position.set(0, 0, 0);
+            scene.add(pointLight);
+
+            loadSimulationMode(activeMode);
+            animatePhysicsSim();
+
+            window.addEventListener('resize', onSimResize);
+        }
+
+        function clearSceneObjects() {
+            while(animationObjects.length > 0) {
+                const obj = animationObjects.pop();
+                scene.remove(obj);
+            }
+        }
+
+        function loadSimulationMode(mode) {
+            clearSceneObjects();
+            document.getElementById('currentSimName').innerText = simNames[mode];
+
+            if (mode === 0) {
+                // Orbital Mechanics
+                const sunGeo = new THREE.SphereGeometry(1.8, 32, 32);
+                const sunMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+                const sun = new THREE.Mesh(sunGeo, sunMat);
+                scene.add(sun);
+                animationObjects.push(sun);
+
+                const planetGeo = new THREE.SphereGeometry(0.5, 16, 16);
+                const planetMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.3 });
+                window.simPlanet = new THREE.Mesh(planetGeo, planetMat);
+                scene.add(window.simPlanet);
+                animationObjects.push(window.simPlanet);
+
+                // Orbit path ring
+                const points = [];
+                for(let i = 0; i <= 64; i++) {
+                    const theta = (i / 64) * Math.PI * 2;
+                    points.push(new THREE.Vector3(Math.cos(theta) * 9, 0, Math.sin(theta) * 9));
+                }
+                const orbitLine = new THREE.Line(
+                    new THREE.BufferGeometry().setFromPoints(points),
+                    new THREE.LineBasicMaterial({ color: 0x334155 })
+                );
+                scene.add(orbitLine);
+                animationObjects.push(orbitLine);
+
+            } else if (mode === 1) {
+                // Electromagnetic Wave
+                const geometry = new THREE.PlaneGeometry(18, 10, 40, 20);
+                const material = new THREE.MeshStandardMaterial({ color: 0x3b82f6, wireframe: true, side: THREE.DoubleSide });
+                window.simWavePlane = new THREE.Mesh(geometry, material);
+                window.simWavePlane.rotation.x = -Math.PI / 3;
+                scene.add(window.simWavePlane);
+                animationObjects.push(window.simWavePlane);
+
+            } else if (mode === 2) {
+                // Quantum Photon Particles
+                const particleCount = 120;
+                const geometry = new THREE.BufferGeometry();
+                const positions = new Float32Array(particleCount * 3);
+                for(let i = 0; i < particleCount * 3; i += 3) {
+                    positions[i] = (Math.random() - 0.5) * 20;
+                    positions[i+1] = (Math.random() - 0.5) * 6;
+                    positions[i+2] = (Math.random() - 0.5) * 20;
+                }
+                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                const material = new THREE.PointsMaterial({ color: 0x60a5fa, size: 0.3 });
+                window.simParticles = new THREE.Points(geometry, material);
+                scene.add(window.simParticles);
+                animationObjects.push(window.simParticles);
+            }
+        }
+
+        function switchSimulationMode() {
+            activeMode = (activeMode + 1) % 3;
+            loadSimulationMode(activeMode);
+        }
+
+        function resetSimCamera() {
+            camera.position.set(0, 12, 22);
+            camera.lookAt(0, 0, 0);
+        }
+
+        function animatePhysicsSim() {
+            requestAnimationFrame(animatePhysicsSim);
+            const t = clock.getElapsedTime();
+
+            if (activeMode === 0 && window.simPlanet) {
+                window.simPlanet.position.x = Math.cos(t * 1.5) * 9;
+                window.simPlanet.position.z = Math.sin(t * 1.5) * 9;
+            } else if (activeMode === 1 && window.simWavePlane) {
+                const pos = window.simWavePlane.geometry.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    const u = pos.getX(i);
+                    const v = pos.getY(i);
+                    pos.setZ(i, Math.sin(u + t * 4) * Math.cos(v + t * 3) * 1.0);
+                }
+                pos.needsUpdate = true;
+            } else if (activeMode === 2 && window.simParticles) {
+                window.simParticles.rotation.y = t * 0.2;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        function onSimResize() {
+            const container = document.getElementById('physicsAnimationCanvas');
+            if (!container) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        window.onload = initPhysicsSimulation;
+    </script>
+</body>
+</html>

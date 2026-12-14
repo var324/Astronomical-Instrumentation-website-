@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumentation | Astronomical Instrumentation</title>
+    <!-- MathJax Configuration for Scientific Equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Three.js for Interactive Instrumentation Graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .instr-sim-box {
+            width: 100%;
+            height: 340px;
+            background: #07090e;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .sim-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+        .sim-action-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .sim-action-btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Astro Instrumentation Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="physics.html">Physics</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="instrumentation.html" class="active">Instrumentation</a></li>
+                <li><a href="astrosim.html">AstroSim</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        <h1>Astronomical Instrumentation & Engineering</h1>
+        <p>Comprehensive technical framework covering instrument design, core engineering disciplines, robotics, data science, computational tools, and future technologies.</p>
+        
+        <div class="content-section">
+            <img src="instrument.png" alt="Astronomical Instrumentation Systems" class="page-img">
+            <p class="image-credit">Image credit: TopUniversities</p>
+        </div>
+
+        <!-- Interactive 3D Instrumentation Model Visualizer Widget -->
+        <div class="concept-card" style="border: 2px solid #3b82f6;">
+            <h3>🔬 Interactive Instrumentation Hardware Visualizer</h3>
+            <p>Explore real-time 3D models of core astronomical hardware architectures, adaptive optics layouts, and spectrometer subsystems.</p>
+            <div id="instrAnimationCanvas" class="instr-sim-box">
+                <div class="sim-controls">
+                    <span>Active Subsystem: <strong id="currentInstrSubsystem">Segmented Telescope Primary Mirror</strong></span>
+                    <button class="sim-action-btn" onclick="switchInstrModel()">Switch Model</button>
+                    <button class="sim-action-btn" onclick="resetInstrCamera()">Reset View</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="instrumentation-topics-extended">
+            <h2>Website Navigation Structure & Core Modules</h2>
+
+            <!-- 1. Astronomical Instrumentation -->
+            <div class="concept-card">
+                <h3>1. Astronomical Instrumentation</h3>
+                <p><strong>1.1 Fundamentals of Astronomical Measurement:</strong></p>
+                <p><em>Subtopics:</em> Electromagnetic Radiation, Photon Detection, Signal-to-Noise Ratio (SNR), Sensitivity and Resolution, Calibration Techniques, Measurement Uncertainty.</p>
+                <p><em>Noise Sources:</em> Photon Noise, Electronic Noise, Thermal Noise, Background Noise.</p>
+                <p><em>Research Areas:</em> Faint object detection, Precision astronomical measurements, Next-generation observatory technologies.</p>
+                
+                <p><strong>1.2 Telescope Instrumentation:</strong></p>
+                <p><em>Optical Instruments:</em> Telescope Optics, Mirrors and Lenses, Optical Alignment, Adaptive Optics, Wavefront Control, Imaging Systems. <em>Research:</em> Extremely Large Telescope technology, Space telescope optics, High-resolution imaging.</p>
+                <p><em>Spectroscopic Instruments:</em> Spectrographs, Diffraction Gratings, Echelle Spectroscopy, Integral Field Spectroscopy, Fiber-fed Instruments. <em>Research:</em> Exoplanet atmosphere characterization, Stellar composition analysis, Galaxy evolution.</p>
+                <p><em>Radio Astronomy Instruments:</em> Radio Antennas, Feed Horns, Receivers, Phased Arrays, Interferometers, Digital Signal Processing. <em>Research:</em> Radio telescope arrays, Cosmic microwave background experiments, Neutrino radio detection.</p>
+                
+                <p><strong>1.3 Detector Technology:</strong></p>
+                <p><em>Subtopics:</em> CCD Detectors, CMOS Sensors, Infrared Detectors, Semiconductor Sensors, Bolometers, Superconducting Detectors, Photon Counting Devices.</p>
+                <p><em>Research:</em> Low-noise detectors, Quantum sensors, Radiation-resistant electronics.</p>
+            </div>
+
+            <!-- 2. Instrument Engineering -->
+            <div class="concept-card">
+                <h3>2. Instrument Engineering</h3>
+                <p><strong>2.1 Mechanical Engineering:</strong> Structural Design, CAD Modeling, Mechanical Integration, Precision Manufacturing, Vibration Analysis, Deployment Mechanisms. <em>Tools:</em> CAD, Finite Element Analysis (FEA), Mechanical Simulation. <em>Applications:</em> Telescope structures, Spacecraft payloads, Robotic observatories.</p>
+                
+                <p><strong>2.2 Electrical Engineering:</strong> Analog Electronics, Digital Electronics, Embedded Systems, FPGA Design, Power Electronics, Signal Conditioning. <em>Applications:</em> Detector readout systems, Space electronics, Instrument controllers.</p>
+                
+                <p><strong>2.3 Optical Engineering:</strong> Optical Design, Lens Systems, Mirror Systems, Optical Coatings, Fiber Optics, Laser Systems. <em>Applications:</em> Spectrometers, Imaging cameras, Interferometers.</p>
+                
+                <p><strong>2.4 Thermal Engineering:</strong> Thermal Modeling, Heat Transfer, Cryogenic Systems, Thermal Control, Radiators, Insulation. <em>Applications:</em> Infrared telescopes, Space instruments, Cryogenic detectors.</p>
+                
+                <p><strong>2.5 Systems Engineering:</strong> Mission Design, Requirements Engineering, Payload Architecture, Reliability Engineering, Verification and Testing, Risk Analysis. <em>Applications:</em> Space missions, CubeSat payloads, Large observatories.</p>
+            </div>
+
+            <!-- 3. Robotics and Autonomous Systems -->
+            <div class="concept-card">
+                <h3>3. Robotics and Autonomous Systems</h3>
+                <p><strong>3.1 Space Robotics:</strong> Planetary Rovers, Robotic Arms, Space Manipulators, Autonomous Vehicles, Satellite Servicing. <em>Research:</em> Mars exploration robots, Asteroid mining robotics, Orbital servicing.</p>
+                
+                <p><strong>3.2 Robotic Astronomy:</strong> Robotic Telescopes, Autonomous Observatories, Telescope Scheduling, Remote Operations, Automated Calibration. <em>Research:</em> AI-controlled observatories, Real-time astronomical discovery.</p>
+                
+                <p><strong>3.3 Robotics Engineering:</strong> Sensors, Actuators, Control Systems, Navigation, Localization, Motion Planning. <em>Technologies:</em> Computer Vision, SLAM, Embedded AI.</p>
+            </div>
+
+            <!-- 4. Data Science for Astronomy -->
+            <div class="concept-card">
+                <h3>4. Data Science for Astronomy</h3>
+                <p><strong>4.1 Astronomical Data Processing:</strong> Data Reduction, Calibration Pipelines, Image Processing, Spectral Analysis, Time-Series Analysis. <em>Applications:</em> Telescope surveys, Exoplanet searches, Galaxy catalogs.</p>
+                
+                <p><strong>4.2 Big Data Astronomy:</strong> Large Survey Data, Data Storage, Cloud Computing, Distributed Computing, Data Visualization. <em>Examples:</em> Gaia, LSST, JWST datasets.</p>
+                
+                <p><strong>4.3 Statistical Astronomy:</strong> Probability Theory, Bayesian Inference, Monte Carlo Methods, Parameter Estimation, Uncertainty Quantification. <em>Applications:</em> Cosmology, Exoplanet detection, Stellar populations.</p>
+            </div>
+
+            <!-- 5. Artificial Intelligence and Machine Learning -->
+            <div class="concept-card">
+                <h3>5. Artificial Intelligence and Machine Learning</h3>
+                <p><strong>5.1 Machine Learning Fundamentals:</strong> Supervised Learning, Unsupervised Learning, Reinforcement Learning, Neural Networks, Deep Learning.</p>
+                
+                <p><strong>5.2 AI Applications in Astronomy:</strong> Galaxy Classification, Object Detection, Anomaly Detection, Exoplanet Discovery, Transient Detection. <em>Research:</em> AI-assisted telescope operations, Automated scientific discovery.</p>
+                
+                <p><strong>5.3 AI for Instrumentation:</strong> Intelligent Sensors, Adaptive Optics Control, Autonomous Calibration, Smart Detectors, Predictive Maintenance.</p>
+            </div>
+
+            <!-- 6. Computational Astronomy -->
+            <div class="concept-card">
+                <h3>6. Computational Astronomy</h3>
+                <p><strong>6.1 Scientific Computing:</strong> Numerical Methods, High Performance Computing, Parallel Computing, GPU Computing, Simulation. <em>Tools:</em> Python, C/C++, CUDA, HPC clusters.</p>
+                
+                <p><strong>6.2 Simulation and Modeling:</strong> Monte Carlo Simulations, Instrument Simulations, Detector Simulations, Telescope Modeling, Physical Modeling. <em>Applications:</em> Mission planning, Instrument optimization.</p>
+                
+                <p><strong>6.3 Computational Physics:</strong> Numerical Physics, Quantum Simulations, Electromagnetic Simulations, Fluid Dynamics, Plasma Simulations.</p>
+            </div>
+
+            <!-- 7. Particle Physics Instrumentation -->
+            <div class="concept-card">
+                <h3>7. Particle Physics Instrumentation</h3>
+                <p><strong>7.1 Particle Detectors:</strong> Silicon Detectors, Scintillators, Cherenkov Detectors, Calorimeters, Tracking Detectors. <em>Applications:</em> High-energy physics, Cosmic ray detection, Neutrino astronomy.</p>
+                
+                <p><strong>7.2 Astroparticle Physics:</strong> Cosmic Rays, Neutrinos, Dark Matter Detection, Gamma-ray Astronomy, Ultra-high Energy Particles. <em>Research:</em> IceCube-type detectors, Radio neutrino detectors, Space particle missions.</p>
+                
+                <p><strong>7.3 Accelerator Instrumentation:</strong> Beam Diagnostics, Particle Tracking, Detector Electronics, Radiation Monitoring.</p>
+            </div>
+
+            <!-- 8. Research Laboratories and Facilities -->
+            <div class="concept-card">
+                <h3>8. Research Laboratories and Facilities</h3>
+                <p><strong>8.1 Space Science Laboratories:</strong> Space Telescope Labs, Satellite Payload Labs, Planetary Science Labs, Mission Operations Centers.</p>
+                
+                <p><strong>8.2 Instrument Development Laboratories:</strong> Optical Laboratories, Electronics Laboratories, Cryogenic Laboratories, RF Laboratories, Materials Laboratories.</p>
+                
+                <p><strong>8.3 Data Science and Computing Labs:</strong> AI Research Groups, HPC Centers, Simulation Laboratories, Astronomy Archives.</p>
+            </div>
+
+            <!-- 9. Materials Science for Instrumentation -->
+            <div class="concept-card">
+                <h3>9. Materials Science for Instrumentation</h3>
+                <p><strong>9.1 Advanced Materials:</strong> Composite Materials, Nanomaterials, Semiconductor Materials, Metamaterials, Photonic Materials. <em>Applications:</em> Space mirrors, Sensors, Thermal coatings.</p>
+                
+                <p><strong>9.2 Space Environmental Materials:</strong> Radiation Resistance, Thermal Stability, Vacuum Compatibility, Cryogenic Materials.</p>
+            </div>
+
+            <!-- 10. Future Instrumentation Technologies -->
+            <div class="concept-card">
+                <h3>10. Future Instrumentation Technologies</h3>
+                <p><strong>10.1 Next Generation Observatories:</strong> Space interferometers, Extremely large telescopes, Starshade technology, Habitable planet imaging.</p>
+                
+                <p><strong>10.2 Quantum Instrumentation:</strong> Quantum Sensors, Quantum Imaging, Quantum Communication, Quantum Detectors.</p>
+                
+                <p><strong>10.3 Autonomous Scientific Systems:</strong> AI Scientists, Robotic Observatories, Self-optimizing Instruments, Intelligent Spacecraft.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Astronomical Instrumentation Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- Three.js Interactive Instrumentation Visualizer Script -->
+    <script>
+        let instrScene, instrCamera, instrRenderer, instrMode = 0;
+        let instrObjects = [];
+        let instrClock = new THREE.Clock();
+
+        const instrSubsystemNames = [
+            "Segmented Telescope Primary Mirror",
+            "Echelle Spectrograph Dispersion Assembly",
+            "Adaptive Optics Deformable Mirror"
+        ];
+
+        function initInstrSimulation() {
+            const container = document.getElementById('instrAnimationCanvas');
+            if (!container) return;
+
+            instrScene = new THREE.Scene();
+            instrCamera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            instrCamera.position.set(0, 6, 16);
+            instrCamera.lookAt(0, 0, 0);
+
+            instrRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            instrRenderer.setSize(container.clientWidth, container.clientHeight);
+            instrRenderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(instrRenderer.domElement);
+
+            // Lighting
+            const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+            instrScene.add(ambient);
+            const pointLight = new THREE.PointLight(0x3b82f6, 2.5, 50);
+            pointLight.position.set(5, 10, 5);
+            instrScene.add(pointLight);
+
+            loadInstrModel(instrMode);
+            animateInstrSim();
+
+            window.addEventListener('resize', onInstrResize);
+        }
+
+        function clearInstrObjects() {
+            while(instrObjects.length > 0) {
+                const obj = instrObjects.pop();
+                instrScene.remove(obj);
+            }
+        }
+
+        function loadInstrModel(mode) {
+            clearInstrObjects();
+            document.getElementById('currentInstrSubsystem').innerText = instrSubsystemNames[mode];
+
+            if (mode === 0) {
+                // Segmented Primary Mirror
+                const group = new THREE.Group();
+                const mirrorMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 });
+
+                for(let i = 0; i < 7; i++) {
+                    const hexGeo = new THREE.CylinderGeometry(1.2, 1.2, 0.2, 6);
+                    const hex = new THREE.Mesh(hexGeo, mirrorMat);
+                    if (i > 0) {
+                        const angle = ((i - 1) / 6) * Math.PI * 2;
+                        hex.position.x = Math.cos(angle) * 2.2;
+                        hex.position.z = Math.sin(angle) * 2.2;
+                    }
+                    group.add(hex);
+                }
+
+                instrScene.add(group);
+                instrObjects.push(group);
+                window.activeInstrObj = group;
+
+            } else if (mode === 1) {
+                // Echelle Spectrograph Prism & Grating Assembly
+                const group = new THREE.Group();
+                const blockMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.5, roughness: 0.4 });
+                const beamMat = new THREE.MeshBasicMaterial({ color: 0xef4444, wireframe: true });
+
+                const boxGeo = new THREE.BoxGeometry(3, 1, 1.5);
+                const box = new THREE.Mesh(boxGeo, blockMat);
+                group.add(box);
+
+                const coneGeo = new THREE.ConeGeometry(1.2, 2, 4);
+                const cone = new THREE.Mesh(coneGeo, beamMat);
+                cone.rotation.x = Math.PI / 2;
+                cone.position.set(0, 0, 2);
+                group.add(cone);
+
+                instrScene.add(group);
+                instrObjects.push(group);
+                window.activeInstrObj = group;
+
+            } else if (mode === 2) {
+                // Adaptive Optics Deformable Mirror Actuator Grid
+                const group = new THREE.Group();
+                const plateMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7 });
+                const actuatorMat = new THREE.MeshStandardMaterial({ color: 0x10b981 });
+
+                const plateGeo = new THREE.BoxGeometry(4, 0.2, 4);
+                const plate = new THREE.Mesh(plateGeo, plateMat);
+                group.add(plate);
+
+                for(let x = -1; x <= 1; x++) {
+                    for(let z = -1; z <= 1; z++) {
+                        const actGeo = new THREE.CylinderGeometry(0.2, 0.2, 1, 16);
+                        const act = new THREE.Mesh(actGeo, actuatorMat);
+                        act.position.set(x * 1.2, 0.6, z * 1.2);
+                        group.add(act);
+                    }
+                }
+
+                instrScene.add(group);
+                instrObjects.push(group);
+                window.activeInstrObj = group;
+            }
+        }
+
+        function switchInstrModel() {
+            instrMode = (instrMode + 1) % 3;
+            loadInstrModel(instrMode);
+        }
+
+        function resetInstrCamera() {
+            instrCamera.position.set(0, 6, 16);
+            instrCamera.lookAt(0, 0, 0);
+        }
+
+        function animateInstrSim() {
+            requestAnimationFrame(animateInstrSim);
+            const t = instrClock.getElapsedTime();
+
+            if (window.activeInstrObj) {
+                window.activeInstrObj.rotation.y = t * 0.25;
+            }
+
+            instrRenderer.render(instrScene, instrCamera);
+        }
+
+        function onInstrResize() {
+            const container = document.getElementById('instrAnimationCanvas');
+            if (!container) return;
+            instrCamera.aspect = container.clientWidth / container.clientHeight;
+            instrCamera.updateProjectionMatrix();
+            instrRenderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        window.onload = initInstrSimulation;
+    </script>
+</body>
+</html>

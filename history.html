@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | Astronomical Instrumentation</title>
+    <!-- MathJax Configuration for Scientific Equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Three.js for 3D History Timeline / Instrument Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .history-sim-box {
+            width: 100%;
+            height: 320px;
+            background: #07090e;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .sim-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+        .sim-action-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .sim-action-btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Astro Instrumentation Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="physics.html">Physics</a></li>
+                <li><a href="history.html" class="active">History</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="instrumentation.html">Instrumentation</a></li>
+                <li><a href="astrosim.html">AstroSim</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        <h1>History of Astronomical Instrumentation</h1>
+        <p>A Comprehensive Framework for an Educational Website covering the evolution of tools, techniques, and observatories across human history.</p>
+        
+        <div class="content-section">
+            <img src="history.png" alt="History of Astronomy" class="page-img">
+            <p class="image-credit">Image credit: TopUniversities</p>
+        </div>
+
+        <!-- Interactive 3D Historical Instrumentation Model Widget -->
+        <div class="concept-card" style="border: 2px solid #3b82f6;">
+            <h3>🕰️ Interactive 3D Historical Instrument Evolution Suite</h3>
+            <p>Real-time interactive 3D models demonstrating the structural evolution from ancient armillary spheres to modern space telescopes.</p>
+            <div id="historyAnimationCanvas" class="history-sim-box">
+                <div class="sim-controls">
+                    <span>Artifact: <strong id="currentArtifactName">Armillary Sphere (Ancient/Islamic)</strong></span>
+                    <button class="sim-action-btn" onclick="switchHistoryArtifact()">Next Artifact</button>
+                    <button class="sim-action-btn" onclick="resetHistoryCamera()">Reset View</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="history-topics-extended">
+            <h2>Detailed Historical Framework & Curriculum</h2>
+
+            <!-- 1. Introduction to Astronomical Instrumentation -->
+            <div class="concept-card">
+                <h3>1. Introduction to Astronomical Instrumentation</h3>
+                <p><strong>1.1 What is Astronomical Instrumentation?:</strong></p>
+                <p>- <em>Definition:</em> The scientific discipline encompassing the design, development, and utilization of specialized tools, detectors, and optical assemblies to study celestial bodies.</p>
+                <p>- <em>Importance in Astronomy:</em> Serves as the empirical bedrock that transforms theoretical astrophysics into testable, quantitative science.</p>
+                <p>- <em>Evolution of Observation Techniques:</em> The continuous progression from raw human sensory perception to complex automated multi-wavelength digital arrays.</p>
+                <p>- <em>Role in Modern Research:</em> Enabling deep-space data collection, high-resolution spectroscopy, and high-precision astrometry.</p>
+                
+                <p><strong>1.2 Why Instruments Matter:</strong></p>
+                <p>- <em>Extending Human Vision:</em> Overcoming the biological limitations of the human eye to capture faint, distant cosmic radiation.</p>
+                <p>- <em>Measuring Light:</em> Quantifying photon flux, polarization, energy distribution, and temporal variability.</p>
+                <p>- <em>Understanding the Universe:</em> Unlocking the physical composition, kinematics, and evolutionary history of cosmic structures.</p>
+                <p>- <em>Discovery Through Technology:</em> Driving paradigm shifts in our understanding of physics via novel technological inventions.</p>
+            </div>
+
+            <!-- 2. Ancient Astronomy (3000 BCE – 500 BCE) -->
+            <div class="concept-card">
+                <h3>2. Ancient Astronomy (3000 BCE – 500 BCE)</h3>
+                <p><strong>Early Sky Observation:</strong></p>
+                <p>- <em>Naked-Eye Astronomy:</em> The primary mode of early empirical celestial monitoring.</p>
+                <p>- <em>Constellations:</em> Cultural identification and cataloging of stellar groupings for navigation and mythology.</p>
+                <p>- <em>Calendars:</em> Mathematical tracking of solar and lunar cycles for agricultural planning.</p>
+                <p>- <em>Seasonal Observations:</em> Monitoring solstices, equinoxes, and heliacal risings.</p>
+                
+                <p><strong>Ancient Civilizations:</strong></p>
+                <p>- <em>Mesopotamian Astronomy:</em> Cuneiform astronomical diaries and planetary position calculations.</p>
+                <p>- <em>Egyptian Astronomy:</em> Stellar alignments for monumental architecture and the 365-day civil calendar tied to Sirius.</p>
+                <p>- <em>Greek Astronomy:</em> Geometric modeling of celestial motions and early philosophical frameworks.</p>
+                <p>- <em>Indian Astronomy:</em> Vedic calendar systems and precise calculations of lunar mansions (Nakshatras).</p>
+                <p>- <em>Chinese Astronomy:</em> Systematic recording of comets, supernovae, and solar eclipses.</p>
+                <p>- <em>Mayan Astronomy:</em> Highly accurate Venus tables and intricate interlocking calendar wheels.</p>
+                
+                <p><strong>Early Astronomical Tools:</strong></p>
+                <p>- <em>Gnomon:</em> Vertical pillars or sticks used to track shadow length and solar noon.</p>
+                <p>- <em>Sundial:</em> Shadow-based timekeeping devices calibrated to local solar motion.</p>
+                <p>- <em>Shadow Stick:</em> Portable precursors to the gnomon for basic altitude tracking.</p>
+                <p>- <em>Water Clock (Clepsydra):</em> Flow-regulated timing instruments used for nocturnal observations.</p>
+                <p>- <em>Stone Observatories:</em> Megalithic structures engineered to frame specific astronomical alignments (e.g., Stonehenge).</p>
+                <p>- <em>Alignment Monuments:</em> Structural markers pointing toward key stellar or solar rising points.</p>
+            </div>
+
+            <!-- 3. Classical Instruments -->
+            <div class="concept-card">
+                <h3>3. Classical Instruments</h3>
+                <p><strong>The Armillary Sphere:</strong></p>
+                <p>- <em>History:</em> Developed in ancient Greece and refined by Islamic astronomers.</p>
+                <p>- <em>Construction:</em> Nested metal rings representing celestial coordinate circles (equator, ecliptic, meridians).</p>
+                <p>- <em>Uses:</em> Demonstrating stellar motion and calculating coordinate positions.</p>
+                
+                <p><strong>Astrolabe:</strong></p>
+                <p>- <em>Invention:</em> Hellenistic origins perfected during the Islamic Golden Age.</p>
+                <p>- <em>Components:</em> Mater, rete, plate, and alidade for angular measurement.</p>
+                <p>- <em>Celestial Navigation:</em> Determining latitude and local time using stellar positions.</p>
+                <p>- <em>Time Measurement:</em> Calculating daylight hours and prayer times.</p>
+                
+                <p><strong>Quadrants:</strong></p>
+                <p>- <em>Mural Quadrant:</em> Large, wall-mounted quarter-circle instruments for measuring star altitudes with high precision.</p>
+                <p>- <em>Portable Quadrant:</em> Handheld variants for field measurements.</p>
+                
+                <p><strong>Sextant:</strong></p>
+                <p>- <em>Development:</em> Evolution from the quadrant to measure angles up to 60 degrees.</p>
+                <p>- <em>Marine Navigation:</em> Essential ocean-going instrument for determining latitude via stellar or solar sights.</p>
+                <p>- <em>Astronomical Applications:</em> Early celestial position tracking.</p>
+                
+                <p><strong>Cross Staff & Jacob's Staff:</strong> Early mechanical tools used by mariners and astronomers to measure the angle between two celestial objects.</p>
+            </div>
+
+            <!-- 4. Medieval Astronomy -->
+            <div class="concept-card">
+                <h3>4. Medieval Astronomy</h3>
+                <p><strong>Islamic Contributions:</strong></p>
+                <p>- <em>Observatory Development:</em> Establishment of institutionalized professional observatories (e.g., Maragheh, Samarkand).</p>
+                <p>- <em>Improved Astrolabes:</em> Advanced gear-driven and stereographic projection astrolabes.</p>
+                <p>- <em>Precision Instruments:</em> Massive sextants, armillary spheres, and solar quadrants built with unprecedented mechanical accuracy.</p>
+                
+                <p><strong>European Medieval Astronomy:</strong></p>
+                <p>- <em>Large Stone Instruments:</em> Revival of monumental observational structures in later centuries (e.g., Jantar Mantar).</p>
+                <p>- <em>Observatory Architecture:</em> Architectural integration of sighting windows and rooftop platforms.</p>
+            </div>
+
+            <!-- 5. Renaissance Revolution -->
+            <div class="concept-card">
+                <h3>5. Renaissance Revolution</h3>
+                <p><strong>Copernican Revolution:</strong> Shift from geocentric to heliocentric models, transforming observational requirements.</p>
+                <p><strong>Tycho Brahe's Instruments:</strong></p>
+                <p>- <em>Giant Quadrants:</em> Massive, highly rigid mechanical quadrants installed at Uraniborg.</p>
+                <p>- <em>Armillary Spheres:</em> Precision-calibrated metal rings for planetary tracking.</p>
+                <p>- <em>Precision Before Telescopes:</em> Achieving arc-minute accuracy using monumental sighting tools and meticulous error reduction.</p>
+                <p><strong>Pre-Telescope Precision:</strong> The pinnacle of naked-eye instrument design providing the exact positional data required for Kepler's laws.</p>
+            </div>
+
+            <!-- 6. Birth of the Telescope -->
+            <div class="concept-card">
+                <h3>6. Birth of the Telescope</h3>
+                <p><strong>Invention of the Telescope:</strong> Emergence in early 17th-century Europe.</p>
+                <p><strong>Hans Lippershey:</strong> Credited with the earliest patent application for a refracting spyglass in 1608.</p>
+                <p><strong>Galileo Galilei:</strong></p>
+                <p>- <em>Improvements:</em> Ground his own lenses to achieve 20x to 30x magnification.</p>
+                <p>- <em>Jupiter's Moons:</em> Discovery of the Galilean satellites proving not everything orbits Earth.</p>
+                <p>- <em>Venus Phases:</em> Observation of complete phase cycles supporting the heliocentric model.</p>
+                <p>- <em>Lunar Mountains:</em> Revealing a rugged, non-perfect lunar surface.</p>
+                
+                <p><strong>Keplerian Telescope:</strong> Utilization of two convex lenses yielding a wider field of view and real inverted image.</p>
+                <p><strong>Gregorian Telescope:</strong> Earliest reflective telescope design using concave secondary mirrors.</p>
+            </div>
+
+            <!-- 7. Reflecting Telescope Era -->
+            <div class="concept-card">
+                <h3>7. Reflecting Telescope Era</h3>
+                <p><strong>Isaac Newton:</strong></p>
+                <p>- <em>First Reflecting Telescope:</em> Invention of the Newtonian reflector in 1668 to eliminate chromatic aberration.</p>
+                <p><strong>Cassegrain Telescope:</strong> Folded optical design utilizing a convex secondary mirror.</p>
+                <p><strong>Ritchey-Chrétien Telescope:</strong> Specialized aplanatic two-mirror system minimizing optical aberrations across wide fields (widely used in modern professional observatories).</p>
+                <p><strong>Schmidt Telescope:</strong> Catadioptric design combining a spherical primary mirror with an optical corrector plate.</p>
+                <p><strong>Maksutov Telescope:</strong> Catadioptric variant using a deep meniscus corrector lens.</p>
+                <p><strong>Dobsonian Telescope:</strong> Large-aperture Newtonian reflector mounted on a simplified, highly portable alt-azimuth mount.</p>
+            </div>
+
+            <!-- 8. Observatory Development -->
+            <div class="concept-card">
+                <h3>8. Observatory Development</h3>
+                <p><strong>First National Observatories:</strong> Institutional state backing for navigation and timekeeping (e.g., Royal Observatory, Greenwich).</p>
+                <p><strong>Mount Wilson:</strong> Home to the 60-inch and 100-inch Hooker telescopes, revolutionizing galactic scale measurements.</p>
+                <p><strong>Palomar Observatory:</strong> Housing the historic 200-inch Hale Telescope.</p>
+                <p><strong>European Southern Observatory (ESO):</strong> Collaborative multinational infrastructure in the Atacama Desert.</p>
+                <p><strong>Keck Observatory & Mauna Kea:</strong> Pioneering segmented-mirror technology at high-altitude pristine sites.</p>
+            </div>
+
+            <!-- 9. Spectroscopy Revolution -->
+            <div class="concept-card">
+                <h3>9. Spectroscopy Revolution</h3>
+                <p><strong>Discovery of Spectral Lines:</strong> Unlocking the chemical fingerprint of celestial light.</p>
+                <p><strong>Fraunhofer Lines:</strong> Mapping dark absorption lines in the solar spectrum.</p>
+                <p><strong>Prism Spectrometers:</strong> Utilizing refractive glass prisms to disperse starlight into constituent wavelengths.</p>
+                <p><strong>Diffraction Gratings:</strong> High-precision ruling engines for superior spectral dispersion.</p>
+                <p><strong>Spectrographs:</strong> Integrated instruments combining slits, collimators, and detectors.</p>
+                <p><strong>Stellar Classification:</strong> Grouping stars by temperature and chemical composition (Harvard OBAFGKM system).</p>
+            </div>
+
+            <!-- 10. Astrophotography -->
+            <div class="concept-card">
+                <h3>10. Astrophotography</h3>
+                <p><strong>First Astronomical Photographs:</strong> Daguerreotypes and early wet-plate captures of the Moon and bright stars.</p>
+                <p><strong>Photographic Plates:</strong> Glass-backed emulsion sheets enabling long-exposure recording of faint nebulae.</p>
+                <p><strong>Long Exposure Imaging:</strong> Revealing deep-sky structures invisible to the human eye.</p>
+                <p><strong>Plate Archives:</strong> Historical repositories of photographic sky surveys used for tracking stellar variability and proper motions.</p>
+            </div>
+
+            <!-- 11. Detector Evolution -->
+            <div class="concept-card">
+                <h3>11. Detector Evolution</h3>
+                <p><strong>Human Eye:</strong> Biological visual detection limited by integration time and quantum efficiency.</p>
+                <p><strong>Photographic Plates:</strong> Chemical photon accumulation with low quantum efficiency (~1%).</p>
+                <p><strong>Photomultiplier Tubes (PMTs):</strong> Vacuum-tube photoelectric detectors for high-speed photometry.</p>
+                <p><strong>CCD Detectors (Charge-Coupled Devices):</strong> Silicon-based solid-state sensors revolutionizing quantum efficiency and linearity.</p>
+                <p><strong>CMOS Sensors:</strong> Active-pixel solid-state detectors offering rapid readout speeds.</p>
+                <p><strong>Electron Multiplying CCD (EMCCD):</strong> Low-light photon-counting sensors.</p>
+                <p><strong>Scientific CMOS (sCMOS):</strong> High-resolution, low-noise detectors dominating modern imaging.</p>
+            </div>
+
+            <!-- 12. Radio Astronomy Begins -->
+            <div class="concept-card">
+                <h3>12. Radio Astronomy Begins</h3>
+                <p><strong>Karl Jansky:</strong> Accidental discovery of galactic radio emission from Sagittarius using a rotatable antenna array in 1932.</p>
+                <p><strong>Grote Reber:</strong> Construction of the first parabolic radio telescope dish in his backyard.</p>
+                <p><strong>Radio Dishes:</strong> Large parabolic reflectors focusing long-wavelength electromagnetic radiation.</p>
+                <p><strong>Horn Antennas:</strong> Directional wave-gathering structures used for precision calibration and cosmic microwave background detection.</p>
+                <p><strong>Waveguides & Receivers:</strong> Specialized transmission lines and sensitive amplifiers.</p>
+                <p><strong>Interferometers:</strong> Combining signals from multiple antennas to boost angular resolution.</p>
+            </div>
+
+            <!-- 13. Interferometry -->
+            <div class="concept-card">
+                <h3>13. Interferometry</h3>
+                <p><strong>Michelson Interferometer:</strong> Optical path combination for measuring stellar angular diameters.</p>
+                <p><strong>Radio Interferometers:</strong> Synthesis of wide effective apertures from distributed antenna arrays.</p>
+                <p><strong>Very Long Baseline Interferometry (VLBI):</strong> Synchronized global antenna networks achieving micro-arcsecond resolution (e.g., Event Horizon Telescope).</p>
+                <p><strong>Aperture Synthesis:</strong> Mathematical reconstruction of high-resolution images from interferometer phase data.</p>
+            </div>
+
+            <!-- 14. Space-Based Astronomy -->
+            <div class="concept-card">
+                <h3>14. Space-Based Astronomy</h3>
+                <p><strong>Why Space Telescopes?:</strong> Bypassing atmospheric absorption, turbulence, and airglow.</p>
+                <p><strong>Sounding Rockets:</strong> Sub-orbital flights providing initial access to ultraviolet and X-ray skies.</p>
+                <p><strong>Satellites:</strong> Long-duration orbital observatories.</p>
+                <p><strong>Hubble Space Telescope:</strong> Optical/UV flagship observatory transforming deep-universe imagery.</p>
+                <p><strong>Chandra X-ray Observatory:</strong> High-resolution grazing-incidence X-ray telescope.</p>
+                <p><strong>Spitzer Space Telescope:</strong> Cryogenic infrared space observatory.</p>
+                <p><strong>James Webb Space Telescope (JWST):</strong> Segmented infrared telescope probing early galaxy formation.</p>
+                <p><strong>Nancy Grace Roman Space Telescope:</strong> Wide-field infrared survey mission for dark energy research.</p>
+            </div>
+
+            <!-- 15. Multi-Wavelength Astronomy -->
+            <div class="concept-card">
+                <h3>15. Multi-Wavelength Astronomy</h3>
+                <p><strong>Radio:</strong> Probing cold gas, pulsars, and cosmic microwave background radiation.</p>
+                <p><strong>Microwave:</strong> Mapping primordial cosmic background fluctuations.</p>
+                <p><strong>Infrared:</strong> Penetrating dust clouds to observe star-forming regions and high-redshift galaxies.</p>
+                <p><strong>Visible:</strong> Examining stellar populations, planetary systems, and galaxy morphology.</p>
+                <p><strong>Ultraviolet:</strong> Studying hot young stars, stellar winds, and active galactic nuclei.</p>
+                <p><strong>X-Ray:</strong> Detecting high-energy phenomena like black hole accretion disks and supernova remnants.</p>
+                <p><strong>Gamma-Ray:</strong> Capturing the most energetic explosions in the universe (gamma-ray bursts, pulsars).</p>
+            </div>
+
+            <!-- 16. Adaptive Optics -->
+            <div class="concept-card">
+                <h3>16. Adaptive Optics</h3>
+                <p><strong>Atmospheric Turbulence:</strong> Dynamic refractive distortions blurring ground-based telescope images.</p>
+                <p><strong>Wavefront Sensors:</strong> Real-time measurement of incoming optical wavefront aberrations (e.g., Shack-Hartmann sensors).</p>
+                <p><strong>Deformable Mirrors:</strong> Actuator-driven flexible mirrors correcting optical phase errors hundreds of times per second.</p>
+                <p><strong>Laser Guide Stars:</strong> Artificial sodium beacons created in the upper atmosphere to measure high-altitude turbulence.</p>
+            </div>
+
+            <!-- 17. Modern Optical Instrumentation -->
+            <div class="concept-card">
+                <h3>17. Modern Optical Instrumentation</h3>
+                <p><strong>Imaging Cameras:</strong> Multi-filter CCD/CMOS optical assemblies.</p>
+                <p><strong>Spectrographs:</strong> High-throughput astronomical dispersive systems.</p>
+                <p><strong>Integral Field Spectrographs (IFSs):</strong> Capturing spatial and spectral data simultaneously across a 2D field.</p>
+                <p><strong>Polarimeters:</strong> Measuring the polarization state of incoming starlight.</p>
+                <p><strong>Coronagraphs:</strong> Specialized masks blocking stellar light to image faint exoplanets.</p>
+                <p><strong>Fiber-fed Instruments:</strong> Transmitting light from telescope focal planes to isolated spectrographs via optical fibers.</p>
+            </div>
+
+            <!-- 18. Detector Technology -->
+            <div class="concept-card">
+                <h3>18. Detector Technology</h3>
+                <p><strong>CCD Development:</strong> Solid-state photon counting evolution.</p>
+                <p><strong>CMOS Revolution:</strong> High-speed active pixel sensor integration.</p>
+                <p><strong>Infrared Arrays:</strong> Mercury-cadmium-telluride (HgCdTe) detectors for deep IR astronomy.</p>
+                <p><strong>Superconducting Detectors:</strong> Ultra-sensitive low-temperature sensor systems.</p>
+                <p><strong>MKIDs (Microwave Kinetic Inductance Detectors):</strong> Energy-resolving photon counting detectors.</p>
+                <p><strong>Transition Edge Sensors (TES):</strong> Extremely sensitive thermal radiation sensors.</p>
+            </div>
+
+            <!-- 19. Radio Astronomy Instrumentation -->
+            <div class="concept-card">
+                <h3>19. Radio Astronomy Instrumentation</h3>
+                <p><strong>Feed Horns:</strong> Specialized wave-guide antennas collecting focused radio frequency signals.</p>
+                <p><strong>Antenna Arrays:</strong> Distributed configurations of multiple radio dishes.</p>
+                <p><strong>Phased Arrays:</strong> Electronically steered antenna elements without moving mechanical parts.</p>
+                <p><strong>Digital Beamforming:</strong> Software-defined combination of array signals.</p>
+                <p><strong>Cryogenic Receivers:</strong> Supercooled low-noise amplifiers minimizing thermal electrical noise.</p>
+                <p><strong>Correlators:</strong> Massive supercomputing backends processing cross-correlations for interferometry.</p>
+            </div>
+
+            <!-- 20. Computational Astronomy -->
+            <div class="concept-card">
+                <h3>20. Computational Astronomy</h3>
+                <p><strong>Digital Signal Processing:</strong> Algorithmic cleaning and filtering of raw sensor data.</p>
+                <p><strong>Fourier Transform Applications:</strong> Fast computational transformation of time-series data into frequency spectra.</p>
+                <p><strong>Machine Learning:</strong> Automated classification of astronomical sources, transient detection, and anomaly flagging.</p>
+                <p><strong>High Performance Computing (HPC):</strong> Cluster computing powering cosmological simulations and massive data reductions.</p>
+                <p><strong>Data Pipelines:</strong> Automated software frameworks processing petabytes of telescope survey data.</p>
+            </div>
+
+            <!-- 21. Modern Mega Facilities -->
+            <div class="concept-card">
+                <h3>21. Modern Mega Facilities</h3>
+                <p><strong>ALMA (Atacama Large Millimeter/submillimeter Array):</strong> Global millimeter-wavelength interferometric array.</p>
+                <p><strong>VLA (Very Large Array):</strong> Classic radio interferometric facility in New Mexico.</p>
+                <p><strong>SKA (Square Kilometre Array):</strong> Next-generation global radio telescope network spanning South Africa and Australia.</p>
+                <p><strong>Vera C. Rubin Observatory:</strong> High-cadence wide-field optical survey facility running the Legacy Survey of Space and Time (LSST).</p>
+                <p><strong>Thirty Meter Telescope (TMT):</strong> Next-generation extremely large segmented optical telescope.</p>
+                <p><strong>Extremely Large Telescope (ELT):</strong> ESO's 39-meter flagship optical/near-infrared telescope.</p>
+                <p><strong>Giant Magellan Telescope (GMT):</strong> Large segmented mirror optical telescope under construction in Chile.</p>
+            </div>
+
+            <!-- 22. Space Instrumentation -->
+            <div class="concept-card">
+                <h3>22. Space Instrumentation</h3>
+                <p><strong>CubeSat Payloads:</strong> Low-cost miniaturized space science instruments.</p>
+                <p><strong>Planetary Cameras:</strong> High-resolution optical imaging systems for interplanetary spacecraft.</p>
+                <p><strong>Spectrometers:</strong> Orbital elemental mapping instruments.</p>
+                <p><strong>Magnetometers:</strong> Measuring planetary and interplanetary magnetic fields.</p>
+                <p><strong>Particle Detectors:</strong> Capturing cosmic rays and solar wind plasma.</p>
+                <p><strong>Star Trackers:</strong> Optical attitude determination systems for spacecraft navigation.</p>
+                <p><strong>Sun Sensors:</strong> Solar orientation tracking instruments.</p>
+            </div>
+
+            <!-- 23. Future Technologies -->
+            <div class="concept-card">
+                <h3>23. Future Technologies</h3>
+                <p><strong>Quantum Sensors:</strong> Next-generation gravitational wave and photon detectors.</p>
+                <p><strong>AI-Assisted Telescopes:</strong> Fully autonomous real-time observation scheduling and target acquisition.</p>
+                <p><strong>Autonomous Observatories:</strong> Robotic facilities requiring zero human intervention.</p>
+                <p><strong>Space Interferometers:</strong> Multi-spacecraft formation flying for ultra-high-resolution imaging.</p>
+                <p><strong>Lunar Observatories:</strong> Far-side radio telescopes shielded from Earth's radio frequency interference.</p>
+                <p><strong>Formation Flying Telescopes:</strong> Distributed space assets functioning as synthetic monolithic mirrors.</p>
+            </div>
+
+            <!-- 24. Famous Scientists & Engineers -->
+            <div class="concept-card">
+                <h3>24. Famous Scientists & Engineers</h3>
+                <p><strong>Galileo Galilei:</strong> Pioneered telescopic astronomy and empirical kinematics.</p>
+                <p><strong>Johannes Kepler:</strong> Developed laws of planetary motion using Brahe's precision data.</p>
+                <p><strong>Isaac Newton:</strong> Invented the reflecting telescope and formulated classical mechanics.</p>
+                <p><strong>William Herschel:</strong> Discovered Uranus and pioneered systematic sky surveys.</p>
+                <p><strong>Joseph Fraunhofer:</strong> Discovered stellar absorption lines and manufactured precision glass.</p>
+                <p><strong>Karl Jansky:</strong> Founded radio astronomy.</p>
+                <p><strong>Edwin Hubble:</strong> Established galaxy expansion and universal redshift.</p>
+                <p><strong>Nancy Grace Roman:</strong> Champion of space-based astronomy and the "Mother of Hubble."</p>
+                <p><strong>Vera Rubin:</strong> Provided empirical evidence for dark matter via galactic rotation curves.</p>
+                <p><strong>James Webb (Administrator):</strong> NASA leader during the foundational eras of planetary and space exploration.</p>
+            </div>
+
+            <!-- 25. Timeline of Astronomical Instrumentation -->
+            <div class="concept-card">
+                <h3>25. Timeline of Astronomical Instrumentation</h3>
+                <p><strong>Ancient Era:</strong> Gnomons, Sundials, Astrolabes.</p>
+                <p><strong>Renaissance:</strong> First Telescopes, Refractors.</p>
+                <p><strong>17th Century:</strong> Reflecting Telescopes, Precision Optics.</p>
+                <p><strong>19th Century:</strong> Spectroscopy, Astrophotography.</p>
+                <p><strong>20th Century:</strong> Radio Astronomy, Electronic Detectors, Space Telescopes.</p>
+                <p><strong>21st Century:</strong> Adaptive Optics, AI-Assisted Instrumentation, Extremely Large Telescopes, CubeSat Payloads, Quantum Detectors.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Astronomical Instrumentation Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- Three.js Interactive History Animation Script -->
+    <script>
+        let historyScene, historyCamera, historyRenderer, artifactMode = 0;
+        let historyObjects = [];
+        let historyClock = new THREE.Clock();
+
+        const artifactNames = [
+            "Armillary Sphere (Ancient/Islamic)",
+            "Galilean Refractor (17th Century)",
+            "Modern Segmented Space Telescope (JWST)"
+        ];
+
+        function initHistorySimulation() {
+            const container = document.getElementById('historyAnimationCanvas');
+            if (!container) return;
+
+            historyScene = new THREE.Scene();
+            historyCamera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            historyCamera.position.set(0, 10, 20);
+            historyCamera.lookAt(0, 0, 0);
+
+            historyRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            historyRenderer.setSize(container.clientWidth, container.clientHeight);
+            historyRenderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(historyRenderer.domElement);
+
+            // Lighting
+            const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+            historyScene.add(ambient);
+            const pointLight = new THREE.PointLight(0x3b82f6, 2.5, 50);
+            pointLight.position.set(5, 10, 5);
+            historyScene.add(pointLight);
+
+            loadHistoryArtifact(artifactMode);
+            animateHistorySim();
+
+            window.addEventListener('resize', onHistoryResize);
+        }
+
+        function clearHistoryObjects() {
+            while(historyObjects.length > 0) {
+                const obj = historyObjects.pop();
+                historyScene.remove(obj);
+            }
+        }
+
+        function loadHistoryArtifact(mode) {
+            clearHistoryObjects();
+            document.getElementById('currentArtifactName').innerText = artifactNames[mode];
+
+            if (mode === 0) {
+                // Armillary Sphere Model (Nested Rings)
+                const group = new THREE.Group();
+                const ringMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, wireframe: true });
+                
+                for(let i = 0; i < 3; i++) {
+                    const radius = 3.5 + i * 0.8;
+                    const ringGeo = new THREE.TorusGeometry(radius, 0.1, 16, 64);
+                    const ring = new THREE.Mesh(ringGeo, ringMat);
+                    if (i === 1) ring.rotation.x = Math.PI / 3;
+                    if (i === 2) ring.rotation.y = Math.PI / 4;
+                    group.add(ring);
+                }
+                const coreGeo = new THREE.SphereGeometry(0.8, 16, 16);
+                const coreMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6 });
+                const core = new THREE.Mesh(coreGeo, coreMat);
+                group.add(core);
+
+                historyScene.add(group);
+                historyObjects.push(group);
+                window.activeArtifact = group;
+
+            } else if (mode === 1) {
+                // Galilean Refractor Telescope Model
+                const group = new THREE.Group();
+                const tubeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4 });
+                
+                const mainTubeGeo = new THREE.CylinderGeometry(0.8, 1.0, 10, 32);
+                const mainTube = new THREE.Mesh(mainTubeGeo, tubeMat);
+                mainTube.rotation.z = Math.PI / 2;
+                group.add(mainTube);
+
+                const lensMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.7 });
+                const lensGeo = new THREE.CylinderGeometry(1.05, 1.05, 0.2, 32);
+                const lens = new THREE.Mesh(lensGeo, lensMat);
+                lens.rotation.z = Math.PI / 2;
+                lens.position.x = 5;
+                group.add(lens);
+
+                historyScene.add(group);
+                historyObjects.push(group);
+                window.activeArtifact = group;
+
+            } else if (mode === 2) {
+                // Segmented Space Telescope (JWST style mirrors)
+                const group = new THREE.Group();
+                const mirrorMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.2, metalness: 0.8 });
+                
+                // Central hexagon and outer ring of hexagons
+                for(let i = 0; i < 7; i++) {
+                    const hexGeo = new THREE.CylinderGeometry(1.2, 1.2, 0.3, 6);
+                    const hex = new THREE.Mesh(hexGeo, mirrorMat);
+                    if (i > 0) {
+                        const angle = ((i - 1) / 6) * Math.PI * 2;
+                        hex.position.x = Math.cos(angle) * 2.2;
+                        hex.position.z = Math.sin(angle) * 2.2;
+                    }
+                    group.add(hex);
+                }
+
+                historyScene.add(group);
+                historyObjects.push(group);
+                window.activeArtifact = group;
+            }
+        }
+
+        function switchHistoryArtifact() {
+            artifactMode = (artifactMode + 1) % 3;
+            loadHistoryArtifact(artifactMode);
+        }
+
+        function resetHistoryCamera() {
+            historyCamera.position.set(0, 10, 20);
+            historyCamera.lookAt(0, 0, 0);
+        }
+
+        function animateHistorySim() {
+            requestAnimationFrame(animateHistorySim);
+            const t = historyClock.getElapsedTime();
+
+            if (window.activeArtifact) {
+                window.activeArtifact.rotation.y = t * 0.4;
+                window.activeArtifact.rotation.x = Math.sin(t * 0.2) * 0.2;
+            }
+
+            historyRenderer.render(historyScene, historyCamera);
+        }
+
+        function onHistoryResize() {
+            const container = document.getElementById('historyAnimationCanvas');
+            if (!container) return;
+            historyCamera.aspect = container.clientWidth / container.clientHeight;
+            historyCamera.updateProjectionMatrix();
+            historyRenderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        window.onload = initHistorySimulation;
+    </script>
+</body>
+</html>
