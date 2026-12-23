@@ -37,7 +37,7 @@ header {
     display: block;
     flex: 0 0 145px;
     width: 145px;
-    height: 105px;
+    height: 100px;
     overflow: hidden;
     line-height: 0;
     background: transparent;
@@ -45,13 +45,14 @@ header {
 
 .logo-img {
     display: block;
-    width: 145px;
-    height: 145px;
+    width: 190px;
+    height: 190px;
     max-width: none;
     object-fit: cover;
-    object-position: center top;
-    transform: translateY(-14px);
+    object-position: center;
+    transform: translate(-22px, -34px);
     mix-blend-mode: screen;
+    filter: contrast(1.5) brightness(1.08);
     transition: opacity 0.3s ease;
 }
 
@@ -210,8 +211,8 @@ footer {
         gap: 0.5rem;
         padding: 0.5rem 1rem 0.85rem;
     }
-    .logo-link { flex-basis: 78px; width: 120px; height: 78px; }
-    .logo-img { width: 120px; height: 120px; }
+     .logo-link { flex-basis: 72px; width: 120px; height: 72px; }
+    .logo-img { width: 150px; height: 150px; transform: translate(-15px, -27px); }
     .nav-links { justify-content: center; flex-wrap: wrap; gap: 0.45rem 1rem; }
     .nav-links a { font-size: 0.98rem; }
 }
