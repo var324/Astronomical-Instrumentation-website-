@@ -24,25 +24,25 @@ header {
 .navbar {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     width: 100%;
     min-height: 112px;
     margin: 0 auto;
-    padding: 0 1rem 0.25rem 0;
+    padding: 0 1rem 0 0;
     gap: 2rem;
 }
 
-/* Trim only the extra vertical padding around the logo image. */
+/* Place the logo flush with the top-left of the header. */
 .logo-link {
     display: flex;
     flex: 0 0 112px;
     width: 112px;
-    height: 72px;
+    height: 112px;
     align-self: flex-start;
-    margin-left: -8px;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    margin-left: -16px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: visible;
     line-height: 0;
     background: transparent;
 }
@@ -56,6 +56,7 @@ header {
     object-fit: contain;
     object-position: center;
     transform: none;
+    margin: 0;
     mix-blend-mode: screen;
     transition: opacity 0.3s ease;
 }
@@ -215,7 +216,7 @@ footer {
         gap: 0.5rem;
         padding: 0.5rem 1rem 0.85rem;
     }
-    .logo-link { flex-basis: 96px; width: 96px; height: 64px; align-self: center; margin-left: 0; }
+    .logo-link { flex-basis: 96px; width: 96px; height: 96px; align-self: center; margin-left: 0; overflow: hidden; }
     .logo-img { flex-basis: 96px; width: 96px; height: 96px; transform: none; }
     .nav-links { justify-content: center; flex-wrap: wrap; gap: 0.45rem 1rem; }
     .nav-links a { font-size: 0.98rem; }
