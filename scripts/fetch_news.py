@@ -30,7 +30,7 @@ MAX_AGE_DAYS = 45
 AGENCIES = [
     {
         "country": "United States", "continent": "North America",
-        "agency": "NASA", "feed": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+        "agency": "NASA", "feed": "https://www.nasa.gov/feed/",
         "website": "https://www.nasa.gov/", "domains": ["nasa.gov"],
     },
     {
@@ -40,7 +40,7 @@ AGENCIES = [
     },
     {
         "country": "European Union", "continent": "Europe",
-        "agency": "European Space Agency (ESA)", "feed": "https://www.esa.int/rss/TopNews.xml",
+        "agency": "European Space Agency (ESA)", "feed": "https://www.esa.int/rss/latest-news-homepage.rss",
         "website": "https://www.esa.int/", "domains": ["esa.int"],
     },
     {
