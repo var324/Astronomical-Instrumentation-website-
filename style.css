@@ -28,7 +28,7 @@ header {
     width: 100%;
     min-height: 112px;
     margin: 0 auto;
-    padding: 0.25rem 1rem 0.25rem 0.5rem;
+    padding: 0 1rem 0.25rem 0;
     gap: 2rem;
 }
 
@@ -38,6 +38,8 @@ header {
     flex: 0 0 112px;
     width: 112px;
     height: 72px;
+    align-self: flex-start;
+    margin-left: -8px;
     align-items: center;
     justify-content: center;
     overflow: hidden;
@@ -213,7 +215,7 @@ footer {
         gap: 0.5rem;
         padding: 0.5rem 1rem 0.85rem;
     }
-     .logo-link { flex-basis: 96px; width: 96px; height: 64px; }
+    .logo-link { flex-basis: 96px; width: 96px; height: 64px; align-self: center; margin-left: 0; }
     .logo-img { flex-basis: 96px; width: 96px; height: 96px; transform: none; }
     .nav-links { justify-content: center; flex-wrap: wrap; gap: 0.45rem 1rem; }
     .nav-links a { font-size: 0.98rem; }
