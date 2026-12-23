@@ -35,9 +35,9 @@ header {
 /* Crop the unused dark area around the logo artwork. */
 .logo-link {
     display: block;
-    flex: 0 0 145px;
-    width: 145px;
-    height: 100px;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
     overflow: hidden;
     line-height: 0;
     background: transparent;
@@ -45,14 +45,13 @@ header {
 
 .logo-img {
     display: block;
-    width: 190px;
-    height: 190px;
+    width: 112px;
+    height: 112px;
     max-width: none;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
-    transform: translate(-22px, -34px);
+    transform: none;
     mix-blend-mode: screen;
-    filter: contrast(1.5) brightness(1.08);
     transition: opacity 0.3s ease;
 }
 
@@ -211,8 +210,8 @@ footer {
         gap: 0.5rem;
         padding: 0.5rem 1rem 0.85rem;
     }
-     .logo-link { flex-basis: 72px; width: 120px; height: 72px; }
-    .logo-img { width: 150px; height: 150px; transform: translate(-15px, -27px); }
+     .logo-link { flex-basis: 96px; width: 96px; height: 96px; }
+    .logo-img { width: 96px; height: 96px; transform: none; }
     .nav-links { justify-content: center; flex-wrap: wrap; gap: 0.45rem 1rem; }
     .nav-links a { font-size: 0.98rem; }
 }
