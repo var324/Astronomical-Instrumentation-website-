@@ -71,29 +71,31 @@
       const continents = data.continents || {};
       let groupsFound = 0;
       Object.entries(continents).forEach(([continent, countries]) => {
-        if (!Array.isArray(countries) || !countries.length) return;
+        if (!countries || typeof countries !== "object") return;
         const section = make("section", "continent-news-block");
         section.append(make("h2", "continent-news-title", continent));
         const grid = make("div", "global-news-grid");
-        countries.forEach(countryGroup => {
-          const country = countryGroup.country || "Unknown country";
-          const agency = countryGroup.agency || "Space agency";
-          const articles = (countryGroup.articles || []).slice()
-            .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
-          if (!articles.length) return;
-          groupsFound++;
-          const group = make("section", "agency-news-group");
-          const heading = make("div", "agency-news-heading");
-          const headingText = make("div", "");
-          headingText.append(make("h3", "", country), make("p", "", agency));
-          const more = make("a", "agency-more-link", "All " + articles.length + " updates ↗");
-          more.href = countryLink(country, agency);
-          heading.append(headingText, more);
-          group.append(heading);
-          const cards = make("div", "agency-news-cards");
-          articles.slice(0, 2).forEach(item => cards.append(articleCard(item, true)));
-          group.append(cards);
-          grid.append(group);
+        Object.entries(countries).forEach(([countryName, agencyGroups]) => {
+          (Array.isArray(agencyGroups) ? agencyGroups : []).forEach(countryGroup => {
+            const country = countryGroup.country || countryName || "Unknown country";
+            const agency = countryGroup.agency || "Space agency";
+            const articles = (countryGroup.articles || []).slice()
+              .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
+            if (!articles.length) return;
+            groupsFound++;
+            const group = make("section", "agency-news-group");
+            const heading = make("div", "agency-news-heading");
+            const headingText = make("div", "");
+            headingText.append(make("h3", "", country), make("p", "", agency));
+            const more = make("a", "agency-more-link", "All " + articles.length + " updates ↗");
+            more.href = countryLink(country, agency);
+            heading.append(headingText, more);
+            group.append(heading);
+            const cards = make("div", "agency-news-cards");
+            articles.slice(0, 2).forEach(item => cards.append(articleCard(item, true)));
+            group.append(cards);
+            grid.append(group);
+          });
         });
         if (grid.childElementCount) {
           section.append(grid);
@@ -126,10 +128,13 @@
       if (!response.ok) throw new Error("HTTP " + response.status);
       const data = await response.json();
       const found = [];
-      Object.values(data.continents || {}).flat().forEach(group => {
-        if (group.country === country && (!agency || group.agency === agency)) {
-          (group.articles || []).forEach(article => found.push(article));
-        }
+      Object.values(data.continents || {}).forEach(countryMap => {
+        if (!countryMap || typeof countryMap !== "object") return;
+        Object.values(countryMap).flat().forEach(group => {
+          if (group.country === country && (!agency || group.agency === agency)) {
+            (group.articles || []).forEach(article => found.push(article));
+          }
+        });
       });
       found.sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
       root.replaceChildren();
