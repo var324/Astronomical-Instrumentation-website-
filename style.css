@@ -26,10 +26,9 @@ header {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    max-width: 1800px;
     min-height: 112px;
     margin: 0 auto;
-    padding: 0.25rem 2rem;
+    padding: 0.25rem 1rem 0.25rem 0.5rem;
     gap: 2rem;
 }
 
@@ -51,6 +50,7 @@ header {
     max-width: none;
     object-fit: cover;
     object-position: center top;
+    transform: translateY(-14px);
     mix-blend-mode: screen;
     transition: opacity 0.3s ease;
 }
