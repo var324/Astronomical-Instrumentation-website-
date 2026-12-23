@@ -51,13 +51,13 @@ AGENCIES = [
 ]
 
 RESEARCH_ONLY = re.compile(
-    r"\\b(research paper|peer.reviewed|journal paper|preprint|arxiv|scientific paper|"
-    r"study finds|researchers report|new study|published in the journal)\\b", re.I
+    r"\b(research paper|peer.reviewed|journal paper|preprint|arxiv|scientific paper|"
+    r"study finds|researchers report|new study|published in the journal)\b", re.I
 )
 HOT_TERMS = re.compile(
-    r"\\b(launch|liftoff|rocket|mission failure|launch failure|explosion|"
+    r"\b(launch|liftoff|rocket|mission failure|launch failure|explosion|"
     r"spacecraft lost|crew|astronaut|collision|emergency|rescue|agreement|"
-    r"treaty|sanction|funding|budget|contract|partnership|deployment)\\b", re.I
+    r"treaty|sanction|funding|budget|contract|partnership|deployment)\b", re.I
 )
 
 
@@ -73,7 +73,7 @@ class TextOnly(HTMLParser):
 def clean(value: str) -> str:
     parser = TextOnly()
     parser.feed(value or "")
-    return re.sub(r"\\s+", " ", html.unescape(" ".join(parser.parts))).strip()
+    return re.sub(r"\s+", " ", html.unescape(" ".join(parser.parts))).strip()
 
 
 def child_text(element, names):
