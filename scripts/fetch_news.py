@@ -35,7 +35,7 @@ AGENCIES = [
     },
     {
         "country": "United States", "continent": "North America",
-        "agency": "NASA Jet Propulsion Laboratory", "feed": "https://www.jpl.nasa.gov/feeds/news/",
+        "agency": "NASA Jet Propulsion Laboratory", "feed": "https://www.nasa.gov/centers-and-facilities/jpl/feed/",
         "website": "https://www.jpl.nasa.gov/", "domains": ["jpl.nasa.gov", "nasa.gov"],
     },
     {
