@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 
 OUTPUT = Path("data/space_news.json")
 USER_AGENT = "AstronomicalInstrumentationNewsBot/1.0 (+https://github.com/var324/Astronomical-Instrumentation-website-)"
-MAX_PER_FEED = 12
+MAX_PER_FEED = 20
 MAX_AGE_DAYS = 45
 
 # Verified official RSS endpoints. Expand this registry as more agency feeds
@@ -153,8 +153,8 @@ def ai_enrich(article, client):
     prompt = (
         "You are an editor for a space-agency news service. Use ONLY the supplied title "
         "and description. Do not infer missing facts. Exclude academic/research-paper news. "
-        "Return JSON with: relevant (boolean), summary (2 concise factual sentences), "
-        "category (one of Mission, Launch, Policy, Funding, Partnership, Satellite, "
+        "Return JSON with: relevant (boolean), summary (3-4 informative sentences, about 60-100 words "
+        "when the source provides enough detail), category (one of Mission, Launch, Policy, Funding, Partnership, "
         "Human Spaceflight, Operations, Agency Update), hot (boolean). Mark hot only "
         "for major launches, failures, crew safety, major agreements, major funding, "
         "or significant operational events.\n\n"
