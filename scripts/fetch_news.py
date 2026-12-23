@@ -43,11 +43,6 @@ AGENCIES = [
         "agency": "European Space Agency (ESA)", "feed": "https://www.esa.int/rss/latest-news-homepage.rss",
         "website": "https://www.esa.int/", "domains": ["esa.int"],
     },
-    {
-        "country": "Japan", "continent": "Asia",
-        "agency": "Japan Aerospace Exploration Agency (JAXA)", "feed": "https://global.jaxa.jp/rss/press.rdf",
-        "website": "https://global.jaxa.jp/", "domains": ["jaxa.jp"],
-    },
 ]
 
 RESEARCH_ONLY = re.compile(
