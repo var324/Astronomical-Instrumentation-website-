@@ -155,7 +155,7 @@ def ai_enrich(article, client):
         "and description. Do not infer missing facts. Exclude academic/research-paper news. "
         "Return JSON with: relevant (boolean), summary (3-4 informative sentences, about 60-100 words "
         "when the source provides enough detail), category (one of Mission, Launch, Policy, Funding, Partnership, "
-        "Human Spaceflight, Operations, Agency Update), hot (boolean). Mark hot only "
+        "Satellite, Human Spaceflight, Operations, Agency Update), hot (boolean). Mark hot only "
         "for major launches, failures, crew safety, major agreements, major funding, "
         "or significant operational events.\n\n"
         f"TITLE: {article['title']}\nDESCRIPTION: {article['description']}"
