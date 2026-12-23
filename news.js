@@ -23,7 +23,19 @@
   };
   const articleCard = (article, compact = false) => {
     const card = make("article", "global-news-card" + (compact ? " compact" : ""));
-    if (article.image && safeUrl(article.image)) {
+    const possibleVideo = article.video || (String(article.image || "").includes("youtube.com/embed") ? article.image : "");
+    const videoUrl = safeUrl(possibleVideo);
+    if (videoUrl && /youtube\.com\/embed|youtube-nocookie\.com\/embed/.test(videoUrl)) {
+      const video = document.createElement("iframe");
+      video.className = "global-news-image";
+      video.src = videoUrl;
+      video.title = article.title || "Agency news video";
+      video.loading = "lazy";
+      video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      video.allowFullscreen = true;
+      video.referrerPolicy = "strict-origin-when-cross-origin";
+      card.append(video);
+    } else if (article.image && safeUrl(article.image)) {
       const image = make("img", "global-news-image");
       image.src = safeUrl(article.image);
       image.alt = article.title || "Agency news image";
