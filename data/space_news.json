@@ -1,27 +1,9 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-23T23:46:14.519977+00:00",
+  "last_updated": "2026-12-24T03:43:50.177647+00:00",
   "update_interval_minutes": 10,
   "total_articles": 32,
-  "hot_news": [
-    {
-      "title": "Watch live: MetOp-SG-B1 launch on Ariane 6",
-      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
-      "published_at": "2026-12-22T20:00:00+00:00",
-      "description": "Following a technical event affecting the launcher’s ground support means, the launch has been postponed to early January 2027. The new launch date will be announced soon.",
-      "image": "",
-      "summary": "Following a technical event affecting the launcher’s ground support means, the launch has been postponed to early January 2027. The new launch date will be announced soon.",
-      "category": "Agency update",
-      "is_hot": true,
-      "id": "062b6d16104167e9",
-      "country": "European Union",
-      "continent": "Europe",
-      "agency": "European Space Agency (ESA)",
-      "source": "https://www.esa.int/",
-      "credit": "European Space Agency (ESA)",
-      "video": ""
-    }
-  ],
+  "hot_news": [],
   "continents": {
     "North America": {
       "United States": [
@@ -355,23 +337,6 @@
               "video": ""
             },
             {
-              "title": "Watch live: MetOp-SG-B1 launch on Ariane 6",
-              "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
-              "published_at": "2026-12-22T20:00:00+00:00",
-              "description": "Following a technical event affecting the launcher’s ground support means, the launch has been postponed to early January 2027. The new launch date will be announced soon.",
-              "image": "",
-              "summary": "Following a technical event affecting the launcher’s ground support means, the launch has been postponed to early January 2027. The new launch date will be announced soon.",
-              "category": "Agency update",
-              "is_hot": true,
-              "id": "062b6d16104167e9",
-              "country": "European Union",
-              "continent": "Europe",
-              "agency": "European Space Agency (ESA)",
-              "source": "https://www.esa.int/",
-              "credit": "European Space Agency (ESA)",
-              "video": ""
-            },
-            {
               "title": "Extended Hera mission will go to unknown asteroid",
               "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
               "published_at": "2026-12-22T09:59:14+00:00",
@@ -585,6 +550,23 @@
               "category": "Agency update",
               "is_hot": false,
               "id": "43b2c7991dffb859",
+              "country": "European Union",
+              "continent": "Europe",
+              "agency": "European Space Agency (ESA)",
+              "source": "https://www.esa.int/",
+              "credit": "European Space Agency (ESA)",
+              "video": ""
+            },
+            {
+              "title": "Hera’s asteroid shows its crater face",
+              "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2",
+              "published_at": "2026-12-03T14:02:49+00:00",
+              "description": "The outsized asteroid crater due to a spacecraft impact is picked out in shadow in this image from the European Space Agency’s Hera mission. The entire side of the smaller asteroid, Dimorphos, facing the larger asteroid Didymos, was turned into a flattened crater by NASA’s DART spacecraft colliding with it in 2022.",
+              "image": "",
+              "summary": "The outsized asteroid crater due to a spacecraft impact is picked out in shadow in this image from the European Space Agency’s Hera mission. The entire side of the smaller asteroid, Dimorphos, facing the larger asteroid Didymos, was turned into a flattened crater by NASA’s DART spacecraft colliding with it in 2022.",
+              "category": "Agency update",
+              "is_hot": false,
+              "id": "8148c962d4dfcbd8",
               "country": "European Union",
               "continent": "Europe",
               "agency": "European Space Agency (ESA)",
