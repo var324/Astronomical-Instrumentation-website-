@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-25T02:28:31.646685+00:00",
+  "last_updated": "2026-12-25T09:19:08.733559+00:00",
   "update_interval_minutes": 10,
-  "total_articles": 32,
+  "total_articles": 33,
   "hot_news": [],
   "continents": {
     "North America": {
@@ -12,6 +12,23 @@
           "agency": "NASA",
           "website": "https://www.nasa.gov/",
           "articles": [
+            {
+              "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
+              "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+              "published_at": "2026-12-25T05:05:00+00:00",
+              "description": "APOD Science APOD APOD: 2026 December 25 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Star Forming Region […]",
+              "image": "",
+              "summary": "APOD Science APOD APOD: 2026 December 25 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Star Forming Region […]",
+              "category": "Agency update",
+              "is_hot": false,
+              "id": "8d0a388468812d0c",
+              "country": "United States",
+              "continent": "North America",
+              "agency": "NASA",
+              "source": "https://www.nasa.gov/",
+              "credit": "NASA",
+              "video": ""
+            },
             {
               "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
               "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
@@ -164,7 +181,14 @@
               "source": "https://www.nasa.gov/",
               "credit": "NASA",
               "video": ""
-            },
+            }
+          ]
+        },
+        {
+          "country": "United States",
+          "agency": "NASA Jet Propulsion Laboratory",
+          "website": "https://www.jpl.nasa.gov/",
+          "articles": [
             {
               "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
               "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
@@ -177,18 +201,11 @@
               "id": "8e794b3c946a1163",
               "country": "United States",
               "continent": "North America",
-              "agency": "NASA",
-              "source": "https://www.nasa.gov/",
-              "credit": "NASA",
+              "agency": "NASA Jet Propulsion Laboratory",
+              "source": "https://www.jpl.nasa.gov/",
+              "credit": "NASA Jet Propulsion Laboratory",
               "video": ""
-            }
-          ]
-        },
-        {
-          "country": "United States",
-          "agency": "NASA Jet Propulsion Laboratory",
-          "website": "https://www.jpl.nasa.gov/",
-          "articles": [
+            },
             {
               "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
               "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
