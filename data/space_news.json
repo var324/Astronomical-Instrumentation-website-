@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-28T10:08:08.448934+00:00",
+  "last_updated": "2026-12-28T20:46:00.628282+00:00",
   "update_interval_minutes": 10,
-  "total_articles": 33,
+  "total_articles": 35,
   "hot_news": [],
   "continents": {
     "North America": {
@@ -12,6 +12,40 @@
           "agency": "NASA",
           "website": "https://www.nasa.gov/",
           "articles": [
+            {
+              "title": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
+              "url": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
+              "published_at": "2026-12-28T15:25:51+00:00",
+              "description": "CSDA’s Subject Matter Expert-led, evaluation process ensures that commercial satellite data are expertly assessed for accuracy and utility.",
+              "image": "",
+              "summary": "CSDA’s Subject Matter Expert-led, evaluation process ensures that commercial satellite data are expertly assessed for accuracy and utility.",
+              "category": "Agency update",
+              "is_hot": false,
+              "id": "54a1067bace669f9",
+              "country": "United States",
+              "continent": "North America",
+              "agency": "NASA",
+              "source": "https://www.nasa.gov/",
+              "credit": "NASA",
+              "video": ""
+            },
+            {
+              "title": "Webb Telescope Brings Hidden Stars to Light",
+              "url": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+              "published_at": "2026-12-28T15:13:01+00:00",
+              "description": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two shells of hydrogen gas crashed into one another. The first stars here began to shine 4 or 5 million […]",
+              "image": "",
+              "summary": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two shells of hydrogen gas crashed into one another. The first stars here began to shine 4 or 5 million […]",
+              "category": "Agency update",
+              "is_hot": false,
+              "id": "ce054c200a0b2cd3",
+              "country": "United States",
+              "continent": "North America",
+              "agency": "NASA",
+              "source": "https://www.nasa.gov/",
+              "credit": "NASA",
+              "video": ""
+            },
             {
               "title": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
               "url": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
@@ -147,7 +181,14 @@
               "source": "https://www.nasa.gov/",
               "credit": "NASA",
               "video": ""
-            },
+            }
+          ]
+        },
+        {
+          "country": "United States",
+          "agency": "NASA Jet Propulsion Laboratory",
+          "website": "https://www.jpl.nasa.gov/",
+          "articles": [
             {
               "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
               "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
@@ -160,9 +201,9 @@
               "id": "c1b642f09203404f",
               "country": "United States",
               "continent": "North America",
-              "agency": "NASA",
-              "source": "https://www.nasa.gov/",
-              "credit": "NASA",
+              "agency": "NASA Jet Propulsion Laboratory",
+              "source": "https://www.jpl.nasa.gov/",
+              "credit": "NASA Jet Propulsion Laboratory",
               "video": ""
             },
             {
@@ -177,18 +218,11 @@
               "id": "7980afe341d966dd",
               "country": "United States",
               "continent": "North America",
-              "agency": "NASA",
-              "source": "https://www.nasa.gov/",
-              "credit": "NASA",
+              "agency": "NASA Jet Propulsion Laboratory",
+              "source": "https://www.jpl.nasa.gov/",
+              "credit": "NASA Jet Propulsion Laboratory",
               "video": ""
-            }
-          ]
-        },
-        {
-          "country": "United States",
-          "agency": "NASA Jet Propulsion Laboratory",
-          "website": "https://www.jpl.nasa.gov/",
-          "articles": [
+            },
             {
               "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
               "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
@@ -337,15 +371,15 @@
           "website": "https://www.esa.int/",
           "articles": [
             {
-              "title": "Watch live: Italy expands IRIDE constellation",
-              "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/watch-live-italy-expands-iride-constellation",
-              "published_at": "2026-12-23T15:15:00+00:00",
-              "description": "The next six satellites in the IRIDE constellation will be launched on board a Vega-C rocket on 28 December at 10:44 CET. Watch live coverage from 10:25 CET.",
+              "title": "Six radar satellites join Italy’s IRIDE",
+              "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
+              "published_at": "2026-12-28T12:30:00+00:00",
+              "description": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana.",
               "image": "",
-              "summary": "The next six satellites in the IRIDE constellation will be launched on board a Vega-C rocket on 28 December at 10:44 CET. Watch live coverage from 10:25 CET.",
+              "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana.",
               "category": "Agency update",
               "is_hot": false,
-              "id": "65b1264c89418728",
+              "id": "31fa71f40db0428a",
               "country": "European Union",
               "continent": "Europe",
               "agency": "European Space Agency (ESA)",
