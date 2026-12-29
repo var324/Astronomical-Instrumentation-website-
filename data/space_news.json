@@ -1,9 +1,27 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-29T18:33:03.710129+00:00",
+  "last_updated": "2026-12-29T23:54:03.062728+00:00",
   "update_interval_minutes": 10,
   "total_articles": 35,
-  "hot_news": [],
+  "hot_news": [
+    {
+      "title": "NASA Awards Program Analysis, Support Services Contract",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+      "published_at": "2026-12-29T21:05:59+00:00",
+      "description": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum ordering value of $495 million. The contract’s five-year ordering period is anticipated to begin April 1, […]",
+      "image": "",
+      "summary": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum ordering value of $495 million. The contract’s five-year ordering period is anticipated to begin April 1, […]",
+      "category": "Agency update",
+      "is_hot": true,
+      "id": "cf2888090249b79c",
+      "country": "United States",
+      "continent": "North America",
+      "agency": "NASA",
+      "source": "https://www.nasa.gov/",
+      "credit": "NASA",
+      "video": ""
+    }
+  ],
   "continents": {
     "North America": {
       "United States": [
@@ -12,6 +30,23 @@
           "agency": "NASA",
           "website": "https://www.nasa.gov/",
           "articles": [
+            {
+              "title": "NASA Awards Program Analysis, Support Services Contract",
+              "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+              "published_at": "2026-12-29T21:05:59+00:00",
+              "description": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum ordering value of $495 million. The contract’s five-year ordering period is anticipated to begin April 1, […]",
+              "image": "",
+              "summary": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum ordering value of $495 million. The contract’s five-year ordering period is anticipated to begin April 1, […]",
+              "category": "Agency update",
+              "is_hot": true,
+              "id": "cf2888090249b79c",
+              "country": "United States",
+              "continent": "North America",
+              "agency": "NASA",
+              "source": "https://www.nasa.gov/",
+              "credit": "NASA",
+              "video": ""
+            },
             {
               "title": "Dramatic, Colorful Scene in Orion A",
               "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
@@ -158,23 +193,6 @@
               "category": "Agency update",
               "is_hot": false,
               "id": "e04410d5b0f6b77e",
-              "country": "United States",
-              "continent": "North America",
-              "agency": "NASA",
-              "source": "https://www.nasa.gov/",
-              "credit": "NASA",
-              "video": ""
-            },
-            {
-              "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
-              "url": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
-              "published_at": "2026-12-26T05:05:00+00:00",
-              "description": "APOD Science APOD APOD: 2026 December 26 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Starry Night by […]",
-              "image": "",
-              "summary": "APOD Science APOD APOD: 2026 December 26 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Starry Night by […]",
-              "category": "Agency update",
-              "is_hot": false,
-              "id": "0d6532f1a7a839a6",
               "country": "United States",
               "continent": "North America",
               "agency": "NASA",
